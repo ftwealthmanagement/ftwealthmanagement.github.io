@@ -25,16 +25,24 @@
   h2.sec .no{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:7px; background:var(--brand); color:#fff; font-size:14px; flex:none}
   .note{font-size:12px; color:var(--sub)}
 
-  /* ① 上周大事 */
-  .event{display:flex; gap:14px; padding:12px 0; border-bottom:1px dashed var(--line)}
-  .event:last-child{border-bottom:none}
-  .badge{flex:none; width:74px; height:24px; border-radius:6px; font-size:12px; display:inline-flex; align-items:center; justify-content:center; margin-top:2px; font-weight:600}
-  .b-riskon{background:#fdecea; color:#c0392b}
-  .b-riskoff{background:#e8f5e9; color:#1e7e34}
-  .b-neutral{background:var(--chip); color:var(--sub)}
-  .event .txt{flex:1}
-  .event .txt b{display:block; margin-bottom:2px}
-  .event .txt .note{display:block; margin-top:2px}
+  /* ① 上周大事：按利好/利空/中性分区块 */
+  .ev-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .ev-col{display:flex; flex-direction:column; gap:16px; min-width:0}
+  .ev-col.left{grid-row:span 2}
+  @media (max-width:760px){ .ev-grid{grid-template-columns:1fr} .ev-col.left{grid-row:auto} }
+  .ev-group{border:1px solid var(--line); border-radius:10px; overflow:hidden}
+  .ev-group .g-head{padding:8px 16px; font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px}
+  .ev-group .g-head .cnt{margin-left:auto; font-size:12px; font-weight:400; opacity:.75}
+  .g-up{border-top:3px solid var(--up)}
+  .g-up .g-head{background:#fdf3f2; color:var(--up)}
+  .g-down{border-top:3px solid var(--down)}
+  .g-down .g-head{background:#eef7ef; color:var(--down)}
+  .g-flat{border-top:3px solid #9aa7b3}
+  .g-flat .g-head{background:var(--chip); color:var(--sub)}
+  .ev-item{padding:12px 16px; border-top:1px dashed var(--line)}
+  .ev-item:first-of-type{border-top:none}
+  .ev-item b{display:block; margin-bottom:3px; font-size:14px}
+  .ev-item .det{font-size:13px; color:#31414f}
 
   /* ② 资产表 */
   table.assets{width:100%; border-collapse:collapse; font-size:13.5px}
@@ -183,11 +191,26 @@ function spark(arr, w, h) {
 document.getElementById("issueMeta").textContent =
   EDITORIAL.issue + " ｜ " + EDITORIAL.period + " ｜ 数据截至 " + (D.asof || "—");
 
-// ① events
-const TAGS = {riskon:["b-riskon","利好风险资产"], riskoff:["b-riskoff","利空风险资产"], neutral:["b-neutral","中性"]};
-document.getElementById("events").innerHTML = EDITORIAL.events.map(e => `
-  <div class="event"><span class="badge ${TAGS[e.tag][0]}">${TAGS[e.tag][1]}</span>
-  <div class="txt"><b>${e.title}</b>${e.detail}<span class="note"></span></div></div>`).join("");
+// ① events：按利好/利空/中性分区块（左列利好，右列利空+中性）
+const GROUPS = [
+  ["riskon", "g-up",   "▲ 利好 · 风险资产"],
+  ["riskoff","g-down", "▼ 利空 · 风险资产"],
+  ["neutral","g-flat", "◆ 中性 · 重点关注"],
+];
+const groupHTML = ([tag, cls, label]) => {
+  const items = EDITORIAL.events.filter(e => e.tag === tag);
+  if (!items.length) return "";
+  return `<div class="ev-group ${cls}"><div class="g-head">${label}<span class="cnt">${items.length} 条</span></div>
+  ${items.map(e => `<div class="ev-item"><b>${e.title}</b><div class="det">${e.detail}</div></div>`).join("")}</div>`;
+};
+const gUp = groupHTML(GROUPS[0]);
+const gDown = groupHTML(GROUPS[1]);
+const gFlat = groupHTML(GROUPS[2]);
+document.getElementById("events").innerHTML = `
+  <div class="ev-grid">
+    <div class="ev-col left">${gUp}</div>
+    <div class="ev-col">${gDown}${gFlat}</div>
+  </div>`;
 
 // ② assets
 document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => `
