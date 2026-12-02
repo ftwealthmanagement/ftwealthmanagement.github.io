@@ -60,9 +60,17 @@
   .chip b{font-size:15px}
   .chip .note{display:block}
 
-  /* ③ 产品卡 */
-  .products{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
-  .pcard{border:1px solid var(--line); border-radius:10px; padding:16px 18px; background:#fff}
+  /* ③ 产品区：客群分组 × 产品线徽章 */
+  .pgroup{border:1px solid var(--line); border-radius:10px; margin-bottom:16px; overflow:hidden}
+  .pgroup:last-child{margin-bottom:0}
+  .pg-head{padding:9px 16px; background:var(--chip); display:flex; align-items:center; gap:10px}
+  .pg-head b{font-size:14.5px; color:var(--brand)}
+  .pg-head .hint{font-size:12px; color:var(--sub)}
+  .products{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; padding:14px 16px}
+  .pcard{border:1px solid var(--line); border-radius:9px; padding:14px 16px; background:#fff}
+  .pcard .pline{display:inline-block; font-size:11px; font-weight:600; color:#fff; border-radius:4px; padding:2px 8px; margin-bottom:6px}
+  .l-fund{background:#6b5b95}.l-etf{background:#2e7d8c}.l-bond{background:#4a6fa5}
+  .l-pe{background:#8c6d4a}.l-fcn{background:#a8466b}
   .pcard .pname{font-weight:700; font-size:15px}
   .pcard .pcode{font-size:12px; color:var(--sub); margin-bottom:8px}
   .pcard .prow{display:flex; justify-content:space-between; font-size:13px; padding:3px 0; border-bottom:1px dashed var(--line)}
@@ -158,10 +166,52 @@ const EDITORIAL = {
      detail:"海外算力链不确定性上升背景下，资金转向国产替代：长鑫存储LPDDR6全球首发量产、中芯国际Q3净利同比+87.6%；A股先进封装、存储、高速互联、半导体设备与材料等方向被多家券商点名受益。"},
   ],
   products: [
-    {name:"（示例）本周产品待指定", code:"每周五更新",
-     rows:[["近1周","—"],["年初至今","—"],["风险等级","—"]],
-     why:"此处为产品推荐卡示例。每周五由产品负责人指定2-3只重点产品后，系统自动补充最新表现数据并排版。",
-     fit:"适合客户：—"},
+    {group:"理财客群", hint:"稳健增值 · 闲钱理财", items:[
+      {line:"fund", lineName:"基金", name:"华夏精选稳定收益基金", code:"ChinaAMC Select Stable Income · ISIN HK0001363511 · A USD",
+       rows:[["基金定位","货币+策略 · 稳定增值"],["成立时间","2026-09（新发）"],["基金规模","约 HK$1.46亿（10-30）"]],
+       why:"货币+概念运作、追求稳定收益，适合闲钱管理与现金增强；背靠华夏基金（香港）平台。",
+       fit:"适合客户：追求本金稳健、希望略高于货基回报的理财型客户"},
+      {line:"fund", lineName:"基金", name:"惠理亚洲股债收益基金", code:"Value Partners Asian Income · ISIN HK0000352374",
+       rows:[["年初至今","+23.5%"],["近1年","+35.5%"],["晨星评级","★★★★★（08-31）"],["基金规模","$11亿 · OCF 1.68%"]],
+       why:"亚太股债混合、攻守兼备：股端吃亚洲市场修复行情，债端提供票息缓冲；管理人以估值纪律见长。数据截至10-15（HSBC代销factsheet）。",
+       fit:"适合客户：想要一站式股债配置、能承受中等波动的理财客户"},
+    ]},
+    {group:"交易客群", hint:"顺势而为 · ETF与美债", items:[
+      {line:"etf", lineName:"ETF", name:"纳指100 ETF（QQQ）", code:"Invesco QQQ",
+       rows:[["近1周","+2.92%"],["近1月","-2.97%"],["年初至今","+9.44%"]],
+       why:"科技动量修复：纳指周涨近3%，跑赢大盘；AI应用与科技主线仍是美股中期趋势，回调后动量重新转正。",
+       fit:"适合客户：偏好美股科技敞口、顺势交易的交易型客户"},
+      {line:"etf", lineName:"ETF", name:"半导体ETF（SMH）", code:"VanEck Semiconductor",
+       rows:[["近1周","+1.51%"],["近1月","-10.60%"],["年初至今","+29.71%"]],
+       why:"英伟达治理风波带来板块深度回调（月跌10%+），但算力需求与业绩（英伟达营收+103%）依然强劲——回调后的高波动区间适合分批与波段。",
+       fit:"适合客户：能承受高波动、看好AI算力主线的进取型交易客户"},
+      {line:"etf", lineName:"ETF", name:"金融ETF（XLF）", code:"Financial Select Sector SPDR",
+       rows:[["近1周","+2.14%"],["近1月","+0.58%"],["年初至今","+5.05%"]],
+       why:"高利率+经济韧性的直接受益板块：净息差走阔、投行业务回暖；机构（如渣打）在当前环境下超配美国金融股。",
+       fit:"适合客户：想在科技敞口之外做板块轮动对冲的交易客户"},
+      {line:"bond", lineName:"美国国债", name:"短久期美债（3个月 ~ 2年期）", code:"U.S. Treasuries · T-Bills / Notes",
+       rows:[["3个月","4.21%"],["2年期","4.74%"],["10年期","4.93%"],["30年期","5.31%"]],
+       why:"当前久期环境：12月加息预期推升前端利率（2Y本周+11bp），短久期锁定4.2%-4.7%高票息且几乎无价格风险；待12/9 FOMC落地、加息靴子落地后，再考虑用10Y拉长久期（收益率已至4.93%）。",
+       fit:"适合客户：追求确定性票息、随时需要流动性的交易/闲置资金客户"},
+    ]},
+    {group:"高净值客群", hint:"绝对收益与结构性机会", items:[
+      {line:"pe", lineName:"私募基金", name:"CTA / 管理期货策略", code:"关注策略（详见私募策略报告）",
+       rows:[["策略类型","趋势跟踪 · 全品种"],["当下契合度","★★★★★"]],
+       why:"大宗商品单月暴跌（布油-20%、银-28%）+股市高波动——正是趋势策略最肥的行情土壤；CTA与传统股债低相关，天然对冲组合方向性风险。",
+       fit:"适合客户：希望降低组合方向性风险的合格投资者"},
+      {line:"pe", lineName:"私募基金", name:"市场中性 / 低净敞口股票多空", code:"关注策略（详见私募策略报告）",
+       rows:[["策略类型","多空对冲 · 绝对收益"],["当下契合度","★★★★☆"]],
+       why:"美联储鹰派+AI板块剧烈分化（英伟达-23% vs 苹果+30%），个股分化越大、选股多空越有利；低净敞口策略几乎不承担大盘方向风险。",
+       fit:"适合客户：追求与市场涨跌脱钩的绝对回报的合格投资者"},
+      {line:"fcn", lineName:"结构化票据", name:"FCN · 挂钩苹果（AAPL）", code:"Fortress Coupon Note · 参考行权价随结构定制",
+       rows:[["标的近1月","+1.98%"],["年初至今","+29.63%"],["标的属性","顺趋势优质龙头"]],
+       why:"苹果趋势稳健（年内+30%、月线仍上行）——顺势标的FCN大概率不触发敲入，持有收高票息；即便极端回撤敲入，也是以折扣价接货全球现金流最稳的消费科技龙头。",
+       fit:"适合客户：想要票息增强或愿意逢折扣收集苹果的高净值客户"},
+      {line:"fcn", lineName:"结构化票据", name:"FCN · 挂钩英伟达（NVDA）", code:"Fortress Coupon Note · 参考行权价随结构定制",
+       rows:[["标的近1月","-23.44%"],["年初至今","-15.80%"],["标的属性","深度回调 · 高波动"]],
+       why:"治理风波导致月跌23%但基本面史上最强（营收+103%、Q4指引1300亿）——高波动=高票息，敲入即八折上下抄底AI算力龙头：\"要么收高息，要么打折买英伟达\"，两头都占理。",
+       fit:"适合客户：看好AI长期主线、愿意承担标的回撤风险的高净值客户"},
+    ]},
   ],
   calendar: [
     {date:"12/04 周五", what:"美国11月非农就业报告", note:"年内最重要就业数据；市场聚焦就业是否走弱以制约美联储加息步伐", stars:3},
@@ -232,11 +282,15 @@ document.getElementById("extraChips").innerHTML = chips.join("");
 document.getElementById("assetNote").textContent =
   "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ/FEZ，欧洲斯托克50用FEZ）。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
 
-// ③ products
-document.getElementById("products").innerHTML = EDITORIAL.products.map(p => `
-  <div class="pcard"><div class="pname">${p.name}</div><div class="pcode">${p.code}</div>
-  ${p.rows.map(r => `<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
-  <div class="why">${p.why}</div><div class="fit">${p.fit || ""}</div></div>`).join("")
+// ③ products：客群分组 × 产品线徽章
+document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
+  <div class="pgroup"><div class="pg-head"><b>${g.group}</b><span class="hint">${g.hint || ""}</span></div>
+  <div class="products">${g.items.map(p => `
+    <div class="pcard"><span class="pline l-${p.line}">${p.lineName}</span>
+    <div class="pname">${p.name}</div><div class="pcode">${p.code}</div>
+    ${p.rows.map(r => `<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
+    <div class="why">${p.why}</div><div class="fit">${p.fit || ""}</div></div>`).join("")}
+  </div></div>`).join("")
   || `<div class="placeholder">本周待指定推荐产品</div>`;
 
 // ④ calendar
