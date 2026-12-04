@@ -25,6 +25,16 @@
   h2.sec .no{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:7px; background:var(--brand); color:#fff; font-size:14px; flex:none}
   .note{font-size:12px; color:var(--sub)}
 
+  /* ★ 本周首推 */
+  .tops{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media (max-width:900px){ .tops{grid-template-columns:1fr} }
+  .topc{border:1px solid var(--brand); border-radius:11px; padding:16px 18px; background:linear-gradient(160deg,#fbfdff,#f2f6fa); position:relative}
+  .topc .rank{position:absolute; top:-10px; left:14px; background:var(--brand); color:#fff; font-size:12px; font-weight:700; border-radius:6px; padding:2px 10px}
+  .topc .tpl{display:inline-block; font-size:11px; font-weight:600; color:#fff; border-radius:4px; padding:2px 8px; margin:2px 4px 8px 0}
+  .topc .tname{font-weight:700; font-size:15.5px; color:var(--ink)}
+  .topc .tgroup{font-size:12px; color:var(--sub); margin-bottom:8px}
+  .topc .blurb{font-size:13.5px; color:#2c3a47; line-height:1.75; border-top:1px dashed var(--line); padding-top:8px; margin-top:2px}
+
   /* ① 上周大事：按利好/利空/中性分区块 */
   .ev-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .ev-col{display:flex; flex-direction:column; gap:16px; min-width:0}
@@ -120,6 +130,12 @@
 </header>
 
 <section>
+  <h2 class="sec"><span class="no">★</span>本周首推</h2>
+  <div class="note" style="margin:-8px 0 14px">最符合当前市况的 3 只产品 · 从下方做货清单中精选</div>
+  <div class="tops" id="topPicks"></div>
+</section>
+
+<section>
   <h2 class="sec"><span class="no">1</span>过去一周宏观大事</h2>
   <div class="note" style="margin:-8px 0 10px">★ 为事件重要程度（5星=最值得关注、对资产影响最大）</div>
   <div id="events"></div>
@@ -180,6 +196,14 @@ const EDITORIAL = {
      detail:"Anthropic 11月19日登陆纳斯达克，完全稀释估值最高约1.4万亿美元，获约六倍超额认购，成为AI应用层最重要的定价锚；同期黄仁勋公开表态对OpenAI/Anthropic的数百亿美元投资\"很可能是最后一次\"——英伟达回归纯硬件供应商定位，前沿实验室则加速算力多元化（谷歌TPU、亚马逊Trainium、自研芯片）。"},
     {tag:"riskon", label:"AI板块", stars:3, title:"国产算力与存储链获\"结构切换\"资金青睐",
      detail:"海外算力链不确定性上升背景下，资金转向国产替代：长鑫存储LPDDR6全球首发量产、中芯国际Q3净利同比+87.6%；A股先进封装、存储、高速互联、半导体设备与材料等方向被多家券商点名受益。"},
+  ],
+  topPicks: [
+    {rank: 1, line:"bond", lineName:"美国国债", group:"交易客群", name:"短久期美债（3个月 ~ 2年期）",
+     blurb:"FOMC 前确定性最高的收益来源——4.2%~4.7% 票息先行落袋，加息靴子落地后再谈拉长久期。"},
+    {rank: 2, line:"fcn", lineName:"结构化票据", group:"高净值客群", name:"FCN · 挂钩英伟达（NVDA）",
+     blurb:"月跌 23% 撞上营收 +103%：要么收取高票息，要么打折收下 AI 算力龙头——两头都占理。"},
+    {rank: 3, line:"fund", lineName:"基金", group:"理财客群", name:"惠理亚洲股债收益基金",
+     blurb:"恒指超卖、亚洲反弹进行时，股端进攻+债端票息缓冲，正是\"反弹未反转\"阶段的攻守兼备之选。"},
   ],
   products: [
     {group:"理财客群", hint:"稳健增值 · 闲钱理财", items:[
@@ -248,6 +272,13 @@ const EDITORIAL = {
 
 /* ===== 渲染 ===== */
 const D = WEEKLY_DATA;
+
+// ★ 本周首推
+document.getElementById("topPicks").innerHTML = (EDITORIAL.topPicks || []).map(t => `
+  <div class="topc"><span class="rank">No.${t.rank}</span>
+  <span class="tpl l-${t.line}">${t.lineName}</span><span class="tpl" style="background:var(--sub)">${t.group}</span>
+  <div class="tname">${t.name}</div><div class="tgroup">→ 详见「重点做货推荐」</div>
+  <div class="blurb">${t.blurb}</div></div>`).join("");
 const fmtPct = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 const cls = v => v == null ? "flat" : (v > 0.005 ? "pos" : v < -0.005 ? "neg" : "flat");
 const fmtNum = v => v == null ? "—" : v.toLocaleString("zh-CN", {maximumFractionDigits: 2});
