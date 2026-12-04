@@ -66,6 +66,9 @@
   .chip{background:var(--chip); border-radius:8px; padding:8px 14px; font-size:13px}
   .chip b{font-size:15px}
   .chip .note{display:block}
+  .sumbox{margin-top:16px; background:linear-gradient(135deg,#f2f6fa,#eef2f8); border-left:4px solid var(--brand); border-radius:0 10px 10px 0; padding:14px 18px}
+  .sumbox .sum-title{font-weight:700; color:var(--brand); font-size:14.5px; margin-bottom:6px}
+  .sumbox .sum-body{font-size:13.5px; color:#2c3a47; line-height:1.8}
 
   /* ③ 产品区：客群分组 × 产品线徽章 */
   .pgroup{border:1px solid var(--line); border-radius:10px; margin-bottom:16px; overflow:hidden}
@@ -127,6 +130,7 @@
   </table>
   <div class="chips" id="extraChips"></div>
   <div class="note" id="assetNote" style="margin-top:10px"></div>
+  <div class="sumbox"><div class="sum-title">环球资产综述</div><div class="sum-body" id="assetSummary"></div></div>
 </section>
 
 <section>
@@ -232,6 +236,7 @@ const EDITORIAL = {
     {date:"12/15 周二", what:"美国11月PPI", note:"上游通胀压力观察，验证CPI走势", stars:1},
     {date:"12/16 周三", what:"美国11月零售销售", note:"消费韧性是美联储鹰派立场的关键支撑，数据走弱将是转机", stars:2},
   ],
+  assetSummary: "全球风险资产本周普涨但成色分化：美股、港股的反弹（周+2%~3%）尚未扭转半年下降通道，属于\"反弹未反转\"；真正走出独立行情的是A股与原油的短线修复。贵金属与比特币进入超卖区（黄金月跌7%、BTC月跌23%），为大类资产配置提供了左侧分批的窗口。利率端是总闸门：美债10Y维持在4.93%高位、2年期因加息预期一周上行11bp——在12月FOMC落地前，现金与短久期资产的机会成本最低，权益仓位宜逢超卖分批而非追涨。整体基调：通胀降温改善中期前景，但利率拐点未确认，防守反击优于全面进攻。",
   disclaimer: "本报告仅供内部销售团队参考，不构成任何投资建议或要约。所载数据与观点基于公开信息，截至页面标注日期；基金的过往业绩并不预示其未来表现。最终销售行为请遵循适当性要求与合规流程。"
 };
 
@@ -315,6 +320,8 @@ for (const e of (D.extra || [])) {
     chips.push(`<div class="chip">${e.name}：<b>${fmtNum(e.last)}</b><span class="note">近1周 ${fmtPct(e.w1)} ｜ ${e.asof} ｜ ${e.src}</span></div>`);
 }
 document.getElementById("extraChips").innerHTML = chips.join("");
+document.getElementById("assetSummary").innerHTML = (EDITORIAL.assetSummary || "")
+  .replace(/(「[^」]+」|"[^"]+"|超卖|反弹未反转|左侧分批|防守反击)/g, "<b>$1</b>");
 document.getElementById("assetNote").textContent =
   "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ/FEZ，欧洲斯托克50用FEZ）。「最新走势」按近半年日K整体判定：RSI14≥70为超买、≤30为超卖，否则按1月均线vs3月均线+半年涨跌方向判上升/下降/震荡。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
 
