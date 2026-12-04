@@ -61,7 +61,7 @@
   .t-dn{color:var(--down)}
   .t-fl{color:var(--flat)}
   .t-warn{color:#b8860b}
-  .sparkline{display:block}
+  .sparkline{display:block; margin-left:auto}
   .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
   .chip{background:var(--chip); border-radius:8px; padding:8px 14px; font-size:13px}
   .chip b{font-size:15px}
@@ -312,7 +312,7 @@ document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => {
   <td class="${cls(a.w1)}">${fmtPct(a.w1)}</td>
   <td class="${cls(a.m1)}">${fmtPct(a.m1)}</td>
   <td class="${cls(a.ytd)}">${fmtPct(a.ytd)}</td>
-  <td>${spark(a.spark, 90, 26)}</td>
+  <td>${spark(a.spark, 185, 32)}</td>
   <td class="trend ${tr.c}">${tr.t}</td></tr>`;
 }).join("");
 
