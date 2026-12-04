@@ -12,7 +12,7 @@
   }
   *{box-sizing:border-box; margin:0; padding:0}
   body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; font-size:15px}
-  .wrap{max-width:900px; margin:0 auto; padding:28px 18px 60px}
+  .wrap{max-width:1240px; margin:0 auto; padding:28px 22px 60px}
 
   header.hero{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; border-radius:14px; padding:30px 32px; margin-bottom:22px}
   .hero .brand{font-size:13px; letter-spacing:2px; opacity:.85; margin-bottom:6px}
@@ -76,7 +76,7 @@
   .pg-head{padding:9px 16px; background:var(--chip); display:flex; align-items:center; gap:10px}
   .pg-head b{font-size:14.5px; color:var(--brand)}
   .pg-head .hint{font-size:12px; color:var(--sub)}
-  .products{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; padding:14px 16px}
+  .products{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; padding:14px 16px}
   .pcard{border:1px solid var(--line); border-radius:9px; padding:14px 16px; background:#fff}
   .pcard .pline{display:inline-block; font-size:11px; font-weight:600; color:#fff; border-radius:4px; padding:2px 8px; margin-bottom:6px}
   .l-fund{background:#6b5b95}.l-etf{background:#2e7d8c}.l-bond{background:#4a6fa5}
@@ -89,10 +89,12 @@
   .pcard .fit{margin-top:6px; font-size:12px; color:var(--sub)}
   .placeholder{padding:14px; border:1px dashed #c8d2dc; border-radius:10px; color:var(--sub); font-size:13px}
 
-  /* ④ 日历 */
-  .cal{list-style:none}
-  .cal li{display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); align-items:flex-start}
+  /* ④ 日历：宽屏双栏 */
+  .cal{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+  .cal li{display:flex; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); align-items:flex-start; min-width:0}
   .cal li:last-child{border-bottom:none}
+  .cal li:nth-last-child(2):nth-child(odd){border-bottom:none}
+  @media (max-width:760px){ .cal{grid-template-columns:1fr} }
   .cal .date{flex:none; width:92px; font-weight:700; color:var(--brand); font-size:14px}
   .cal .what{flex:1; font-size:14px}
   .cal .what .note{display:block}
