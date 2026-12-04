@@ -76,6 +76,7 @@
   .pg-head{padding:9px 16px; background:var(--chip); display:flex; align-items:center; gap:10px}
   .pg-head b{font-size:14.5px; color:var(--brand)}
   .pg-head .hint{font-size:12px; color:var(--sub)}
+  .pg-note{padding:10px 16px 0; font-size:12.5px; color:var(--sub)}
   .products{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; padding:14px 16px}
   .pcard{border:1px solid var(--line); border-radius:9px; padding:14px 16px; background:#fff}
   .pcard .pline{display:inline-block; font-size:11px; font-weight:600; color:#fff; border-radius:4px; padding:2px 8px; margin-bottom:6px}
@@ -213,15 +214,17 @@ const EDITORIAL = {
        why:"高利率+经济韧性的直接受益板块：净息差走阔、投行业务回暖；机构（如渣打）在当前环境下超配美国金融股。",
        fit:"适合客户：想在科技敞口之外做板块轮动对冲的交易客户"},
     ]},
-    {group:"高净值客群", hint:"绝对收益与结构性机会", items:[
-      {line:"pe", lineName:"私募基金", name:"CTA / 管理期货策略", code:"关注策略（详见私募策略报告）",
-       rows:[["策略类型","趋势跟踪 · 全品种"],["当下契合度","★★★★★"]],
-       why:"大宗商品单月暴跌（布油-20%、银-28%）+股市高波动——正是趋势策略最肥的行情土壤；CTA与传统股债低相关，天然对冲组合方向性风险。",
-       fit:"适合客户：希望降低组合方向性风险的合格投资者"},
-      {line:"pe", lineName:"私募基金", name:"市场中性 / 低净敞口股票多空", code:"关注策略（详见私募策略报告）",
-       rows:[["策略类型","多空对冲 · 绝对收益"],["当下契合度","★★★★☆"]],
-       why:"美联储鹰派+AI板块剧烈分化（英伟达-23% vs 苹果+30%），个股分化越大、选股多空越有利；低净敞口策略几乎不承担大盘方向风险。",
-       fit:"适合客户：追求与市场涨跌脱钩的绝对回报的合格投资者"},
+    {group:"高净值客群", hint:"绝对收益与结构性机会",
+     note:"BlackRock 与 PIMCO 采用系统化多策略，可作为长期分散配置的选择。",
+     items:[
+      {line:"pe", lineName:"私募基金", name:"BlackRock Systematic Total Alpha Fund", code:"BlackRock Systematic Total Alpha Fund Ltd",
+       rows:[["策略类型","系统化多资产 · 多策略"],["配置范围","全球股票 / 固定收益 / 外汇 / 衍生工具"],["持仓方式","多空双向配置"],["回报目标","与传统股债低相关的绝对回报"]],
+       why:"系统化多资产、多策略基金：以量化模型在全球股票、固定收益、外汇及衍生工具之间进行多空配置，追求与传统股债市场低相关的绝对回报。当下大宗商品单月暴跌、股债波动放大，量化多策略与主市场的低相关性正是组合最需要的分散来源。",
+       fit:"适合客户：追求长期分散配置、希望降低股债敞口集中度的合格投资者"},
+      {line:"pe", lineName:"私募基金", name:"PIMCO GIS MAARS Multi-Strategy Fund", code:"PIMCO GIS MAARS Multi-Strategy Fund",
+       rows:[["策略类型","宏观导向 · 多策略"],["配置范围","股票 / 固定收益 / 外汇 / 商品"],["持仓方式","系统化 + 主观策略结合 · 多空"],["回报目标","与传统市场相关性有限的正回报"]],
+       why:"宏观导向多策略基金：结合 PIMCO 自有系统化及主观策略，在股票、固定收益、外汇及商品之间进行多空配置，追求与传统市场相关性有限的正回报。当前正处数据-政策背离、资产分化加大的宏观环境，宏观多策略善于从政策与数据的错位中捕捉机会。",
+       fit:"适合客户：认同宏观策略视角、追求正回报与低相关性的合格投资者"},
       {line:"fcn", lineName:"结构化票据", name:"FCN · 挂钩苹果（AAPL）", code:"Fortress Coupon Note · 参考行权价随结构定制",
        rows:[["标的近1月","+1.98%"],["年初至今","+29.63%"],["标的属性","顺趋势优质龙头"]],
        why:"苹果趋势稳健（年内+30%、月线仍上行）——顺势标的FCN大概率不触发敲入，持有收高票息；即便极端回撤敲入，也是以折扣价接货全球现金流最稳的消费科技龙头。",
@@ -334,6 +337,7 @@ document.getElementById("assetNote").textContent =
 // ③ products：客群分组 × 产品线徽章
 document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
   <div class="pgroup"><div class="pg-head"><b>${g.group}</b><span class="hint">${g.hint || ""}</span></div>
+  ${g.note ? `<div class="pg-note">${g.note}</div>` : ""}
   <div class="products">${g.items.map(p => `
     <div class="pcard"><span class="pline l-${p.line}">${p.lineName}</span>
     <div class="pname">${p.name}</div><div class="pcode">${p.code}</div>
