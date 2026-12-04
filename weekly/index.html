@@ -120,6 +120,7 @@
   <h2 class="sec"><span class="no">1</span>过去一周宏观大事</h2>
   <div class="note" style="margin:-8px 0 10px">★ 为事件重要程度（5星=最值得关注、对资产影响最大）</div>
   <div id="events"></div>
+  <div class="sumbox"><div class="sum-title">宏观事件综述</div><div class="sum-body" id="macroSummary"></div></div>
 </section>
 
 <section>
@@ -237,6 +238,7 @@ const EDITORIAL = {
     {date:"12/16 周三", what:"美国11月零售销售", note:"消费韧性是美联储鹰派立场的关键支撑，数据走弱将是转机", stars:2},
   ],
   assetSummary: "全球风险资产本周普涨但成色分化：美股、港股的反弹（周+2%~3%）尚未扭转半年下降通道，属于\"反弹未反转\"；真正走出独立行情的是A股与原油的短线修复。贵金属与比特币进入超卖区（黄金月跌7%、BTC月跌23%），为大类资产配置提供了左侧分批的窗口。利率端是总闸门：美债10Y维持在4.93%高位、2年期因加息预期一周上行11bp——在12月FOMC落地前，现金与短久期资产的机会成本最低，权益仓位宜逢超卖分批而非追涨。整体基调：通胀降温改善中期前景，但利率拐点未确认，防守反击优于全面进攻。",
+  macroSummary: "本周宏观的主线是一组罕见的数据-政策背离：供给冲击消退让通胀以超预期速度降温（大宗单月暴跌、11月CPI或环比转负），但美联储仍咬紧鹰派立场、12月加息悬念留到最后一刻——这种背离本身就是市场最大的波动源，12月9日FOMC将是定调时刻。第二个主题是AI产业链的重定价：英伟达用史上最强财报证明需求、却因治理动荡折价，叠加资本开支泡沫争议与Anthropic上市，市场开始区分\"有业绩的AI\"与\"只有故事的AI\"。对销售端的三句话：①短期利率高位是确定性最高的收益来源（讲短久期与货基）；②超卖资产+折扣结构（FCN）是左侧布局的趁手工具；③FOMC落地前，向客户传递\"等靴子\"比追涨更专业。",
   disclaimer: "本报告仅供内部销售团队参考，不构成任何投资建议或要约。所载数据与观点基于公开信息，截至页面标注日期；基金的过往业绩并不预示其未来表现。最终销售行为请遵循适当性要求与合规流程。"
 };
 
@@ -320,6 +322,8 @@ for (const e of (D.extra || [])) {
     chips.push(`<div class="chip">${e.name}：<b>${fmtNum(e.last)}</b><span class="note">近1周 ${fmtPct(e.w1)} ｜ ${e.asof} ｜ ${e.src}</span></div>`);
 }
 document.getElementById("extraChips").innerHTML = chips.join("");
+document.getElementById("macroSummary").innerHTML = (EDITORIAL.macroSummary || "")
+  .replace(/(「[^」]+」|"[^"]+"|数据-政策背离|定调时刻|重定价|等靴子)/g, "<b>$1</b>");
 document.getElementById("assetSummary").innerHTML = (EDITORIAL.assetSummary || "")
   .replace(/(「[^」]+」|"[^"]+"|超卖|反弹未反转|左侧分批|防守反击)/g, "<b>$1</b>");
 document.getElementById("assetNote").textContent =
