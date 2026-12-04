@@ -56,6 +56,11 @@
   td.pos{color:var(--up); font-weight:600}
   td.neg{color:var(--down); font-weight:600}
   td.flat{color:var(--flat)}
+  td.trend{font-weight:600; font-size:12.5px}
+  .t-up{color:var(--up)}
+  .t-dn{color:var(--down)}
+  .t-fl{color:var(--flat)}
+  .t-warn{color:#b8860b}
   .sparkline{display:block}
   .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
   .chip{background:var(--chip); border-radius:8px; padding:8px 14px; font-size:13px}
@@ -117,7 +122,7 @@
 <section>
   <h2 class="sec"><span class="no">2</span>主要大类资产最新走势</h2>
   <table class="assets">
-    <thead><tr><th>资产</th><th>类别</th><th>最新价</th><th>近1周</th><th>近1月</th><th>年初至今</th><th>近13周</th></tr></thead>
+    <thead><tr><th>资产</th><th>类别</th><th>最新价</th><th>近1周</th><th>近1月</th><th>年初至今</th><th>近13周</th><th>最新走势</th></tr></thead>
     <tbody id="assetRows"></tbody>
   </table>
   <div class="chips" id="extraChips"></div>
@@ -270,13 +275,36 @@ document.getElementById("events").innerHTML = `
   </div>`;
 
 // ② assets
-document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => `
+// 走势分类：RSI14 超买/超卖优先，否则按 MA5 vs MA20 + 近1月方向判 上升/回调/震荡
+function trendOf(a) {
+  const arr = (a.spark || []).filter(v => v != null);
+  if (arr.length < 21) return {t: "—", c: "t-fl"};
+  const changes = [];
+  for (let i = 1; i < arr.length; i++) changes.push(arr[i] - arr[i - 1]);
+  const last14 = changes.slice(-14);
+  const gains = last14.filter(v => v > 0), losses = last14.filter(v => v < 0);
+  const avgG = gains.reduce((s, v) => s + v, 0) / 14;
+  const avgL = Math.abs(losses.reduce((s, v) => s + v, 0)) / 14;
+  const rsi = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+  if (rsi >= 70) return {t: "超买", c: "t-warn"};
+  if (rsi <= 30) return {t: "超卖", c: "t-warn"};
+  const ma = n => arr.slice(-n).reduce((s, v) => s + v, 0) / n;
+  const m5 = ma(5), m20 = ma(20);
+  if (m5 > m20 * 1.005 && (a.m1 == null || a.m1 > -1)) return {t: "上升", c: "t-up"};
+  if (m5 < m20 * 0.995 && (a.m1 == null || a.m1 < 1)) return {t: "回调", c: "t-dn"};
+  return {t: "震荡", c: "t-fl"};
+}
+document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => {
+  const tr = trendOf(a);
+  return `
   <tr><td class="name">${a.name}</td><td class="cat">${a.cat}</td>
   <td>${fmtNum(a.last)}</td>
   <td class="${cls(a.w1)}">${fmtPct(a.w1)}</td>
   <td class="${cls(a.m1)}">${fmtPct(a.m1)}</td>
   <td class="${cls(a.ytd)}">${fmtPct(a.ytd)}</td>
-  <td>${spark(a.spark, 90, 26)}</td></tr>`).join("");
+  <td>${spark(a.spark, 90, 26)}</td>
+  <td class="trend ${tr.c}">${tr.t}</td></tr>`;
+}).join("");
 
 const chips = [];
 for (const e of (D.extra || [])) {
@@ -287,7 +315,7 @@ for (const e of (D.extra || [])) {
 }
 document.getElementById("extraChips").innerHTML = chips.join("");
 document.getElementById("assetNote").textContent =
-  "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ/FEZ，欧洲斯托克50用FEZ）。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
+  "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ/FEZ，欧洲斯托克50用FEZ）。「最新走势」基于近13周日线自动判定：RSI14≥70为超买、≤30为超卖，否则按5日/20日均线形态判上升/回调/震荡（周内反弹若仍处均线之下会标为回调）。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
 
 // ③ products：客群分组 × 产品线徽章
 document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
