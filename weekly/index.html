@@ -19,6 +19,10 @@
   .hero h1{font-size:26px; font-weight:700; letter-spacing:1px}
   .hero .meta{margin-top:10px; font-size:13px; opacity:.85}
   .hero .slogan{margin-top:14px; font-size:12px; opacity:.55; letter-spacing:3px}
+  .hero-link{position:absolute; top:30px; right:32px; display:inline-flex; align-items:center; gap:6px; color:#fff; font-size:12.5px; text-decoration:none; border:1px solid rgba(255,255,255,.4); border-radius:20px; padding:6px 14px; opacity:.9; transition:all .2s}
+  .hero-link:hover{opacity:1; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.8)}
+  @media (max-width:600px){ .hero-link{position:static; margin-top:14px; display:inline-flex} }
+  .hero{position:relative}
 
   section{background:var(--card); border-radius:12px; padding:24px 26px; margin-bottom:18px; border:1px solid var(--line)}
   h2.sec{font-size:18px; color:var(--brand); margin-bottom:14px; display:flex; align-items:center; gap:10px}
@@ -124,6 +128,7 @@
 <div class="wrap">
 
 <header class="hero">
+  <a class="hero-link" href="https://ftwealthmanagement.github.io/">进入完整报告体系 →</a>
   <div class="brand">富途财富管理 FUTU WEALTH MANAGEMENT</div>
   <h1>财富洞察周报</h1>
   <div class="meta" id="issueMeta"></div>
@@ -386,7 +391,8 @@ document.getElementById("calendar").innerHTML = EDITORIAL.calendar.map(c => `
   <span class="stars">${"★".repeat(c.stars)}${"☆".repeat(3 - c.stars)}</span></li>`).join("");
 
 document.getElementById("foot").innerHTML =
-  `数据生成时间：${D.generated || "—"} ｜ 行情：富途OpenAPI（截至${D.asof}）、FRED ｜ 资讯：公开财经媒体<br>${EDITORIAL.disclaimer}`;
+  `数据生成时间：${D.generated || "—"} ｜ 行情：富途OpenAPI（截至${D.asof}）、FRED ｜ 资讯：公开财经媒体<br>` +
+  `报告体系：<a href="https://ftwealthmanagement.github.io/" style="color:#2e6da4">全球宏观与资产配置分析</a> · <a href="https://ftwealthmanagement.github.io/funds/" style="color:#2e6da4">精选基金详解</a> · <a href="https://ftwealthmanagement.github.io/monitor/" style="color:#2e6da4">行情监测仪表盘</a><br>${EDITORIAL.disclaimer}`;
 </script>
 </body>
 </html>
