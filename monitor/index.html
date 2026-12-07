@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全球资产行情监测 · 2026年10月</title>
+<title>全球资产行情监测 · 2026年12月</title>
 <style>
 /* ============ 设计令牌（light / dark 双模式，沿用大象品牌）============ */
 :root{
@@ -202,7 +202,7 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
 
 <div class="wrap">
 <header class="hero">
-  <div class="eyebrow">Market Monitor · 2026年10月</div>
+  <div class="eyebrow">Market Monitor · 2026年12月</div>
   <h1>全球资产行情监测</h1>
   <p class="sub">对权益、加密资产、商品、固收与现金四大类资产的 17 个基准标的做四维体检：历史收益率（20/60/250 日及历史分位数）、波动率（分位数）、成交活跃度（增速及分位数）、资金需求（AUM 流入）。任一维度分位数达到 75% 即视为触发框架阈值，在矩阵中以高亮标示。</p>
   <p class="meta">数据截至 <span id="asofTop">—</span>（港股为当日盘中，美股为前收盘）· 收益率与分位数基于 2019 年以来日K · 本页由 tools/pull_monitor.py 刷新</p>
@@ -303,7 +303,7 @@ window.MM_I18N = {
   "🌓 明暗切换":"🌓 Theme",
   "⬇ 下载报告":"⬇ Download",
   "全球资产行情监测":"Global Market Monitor",
-  "全球资产行情监测 · 2026年10月":"Global Market Monitor · Oct 2026",
+  "全球资产行情监测 · 2026年12月":"Global Market Monitor · Dec 2026",
       "对权益、加密资产、商品、固收与现金四大类资产的 17 个基准标的做四维体检：历史收益率（20/60/250 日及历史分位数）、波动率（分位数）、成交活跃度（增速及分位数）、资金需求（AUM 流入）。任一维度分位数达到 75% 即视为触发框架阈值，在矩阵中以高亮标示。":"A four-dimension health check on 17 benchmark tickers across equities, crypto, commodities and fixed income: historical returns (20/60/250-day with historical percentiles), volatility percentile, trading activity (turnover growth and percentiles), and funding demand (AUM inflow). Any dimension at or above the 75th percentile triggers the framework threshold and is highlighted in the matrix.",
   "数据截至 ":"Data as of ",
   "（港股为当日盘中，美股为前收盘）· 收益率与分位数基于 2019 年以来日K · 本页由 tools/pull_monitor.py 刷新":"(HK intraday; US and crypto at prior close) · Returns and percentiles computed from daily K-lines since 2019 · Refreshed by tools/pull_monitor.py",
@@ -330,7 +330,7 @@ window.MM_I18N = {
   "20日额增速":"20D Amt Chg",
   "60日额增速":"60D Amt Chg",
   "20日AUM流入":"20D AUM Inflow",
-  "监测框架来自《行情监测.xlsx》（2026-10）：一级资产 × 经营品类 × 基准 Ticker，四个维度均以「分位数 ≥ 75%」为触发阈值。":"Framework from the market-monitor workbook (Oct 2026): asset class × category × benchmark ticker, with all four dimensions triggering at the 75th percentile.",
+  "监测框架来自《行情监测.xlsx》（2026-10）：一级资产 × 经营品类 × 基准 Ticker，四个维度均以「分位数 ≥ 75%」为触发阈值。":"Framework from the market-monitor workbook (Dec 2026): asset class × category × benchmark ticker, with all four dimensions triggering at the 75th percentile.",
   "指标定义":"Metric Definitions",
   "区间收益率：期末收盘 ÷ 期初收盘 − 1（20/60/250 个交易日，前复权）。":"Interval return = end close ÷ start close − 1 (20/60/250 trading days, forward-adjusted).",
   "历史分位数：当前值在 2019 年以来全部同窗口滚动序列中所处的百分位。例如 20 日收益分位 = 84，表示当前 20 日涨幅超过历史上 84% 的时点。":"Historical percentile = the current value’s position within all same-window rolling values since 2019. E.g. a 20-day return pctl of 84 means the current 20-day gain exceeds 84% of all historical windows.",
@@ -351,7 +351,7 @@ window.MM_I18N = {
   "本页为纯静态单文件，数据内嵌于页面。刷新流程：":"This page is a static single file with embedded data. Refresh flow:",
   "① 启动富途 OpenD；② 运行 tools/pull_monitor.py（约 1–2 分钟，自动拉取 17 个标的 2019 年以来日K并重算全部指标）；③ 脚本自动把新数据回写进本页的数据块，重新打开即生效。":"1) Start Futu OpenD; 2) run tools/pull_monitor.py (~1–2 min; pulls daily K-lines since 2019 for all 17 tickers and recomputes every metric); 3) the script rewrites this page’s data block in place — reopen to see it.",
   "基准清单（增删标的）在脚本顶部的 ROWS 列表中维护。":"The benchmark list (add/remove tickers) lives in the ROWS array at the top of the script.",
-  "数据来源：富途 OpenAPI 日K（前复权，2019-01-01 起）· FRED CBBTCUSD（比特币现货）· 监测框架：《行情监测.xlsx》（2026-10）":"Sources: Futu OpenAPI daily K-lines (forward-adjusted, from 2019-01-01) · FRED CBBTCUSD (bitcoin spot) · Framework: market-monitor workbook (Oct 2026)",
+  "数据来源：富途 OpenAPI 日K（前复权，2019-01-01 起）· FRED CBBTCUSD（比特币现货）· 监测框架：《行情监测.xlsx》（2026-10）":"Sources: Futu OpenAPI daily K-lines (forward-adjusted, from 2019-01-01) · FRED CBBTCUSD (bitcoin spot) · Framework: market-monitor workbook (Dec 2026)",
   "本页为数据整理与监测工具，不构成投资建议。生成于 ":"For monitoring purposes only; not investment advice. Generated ",
   "监测标的":"Tickers monitored",
   "触发阈值指标":"Triggered metrics",
