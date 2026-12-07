@@ -155,6 +155,7 @@
 
 <section>
   <h2 class="sec"><span class="no">3</span>重点做货推荐</h2>
+  <div class="sumbox" style="margin-top:0; margin-bottom:14px"><div class="sum-body" id="productIntro"></div></div>
   <div class="products" id="products"></div>
 </section>
 
@@ -205,6 +206,7 @@ const EDITORIAL = {
     {rank: 3, line:"fund", lineName:"基金", group:"理财客群", name:"惠理亚洲股债收益基金",
      blurb:"恒指超卖、亚洲反弹进行时，股端进攻+债端票息缓冲，正是\"反弹未反转\"阶段的攻守兼备之选。"},
   ],
+  productIntro: "结合本周宏观与行情，做货的三条主线：①<b>利率仍在高位、12月FOMC未落地</b>——确定性票息（短久期美债4.2%~4.7%、货币+策略基金）是所有客群的压舱石，也是当下最好讲的确定性故事；②<b>全球风险资产\"反弹未反转\"，黄金、比特币、恒指、新加坡均已进入超卖区</b>——正是左侧分批与折扣结构（FCN挂钩深度回调的英伟达）发挥作用的窗口，\"要么收高票息、要么打折接货\"两头都占理；③<b>AI产业链正经历\"业绩与治理\"的分化重定价</b>——顺趋势、有业绩的标的（苹果、金融板块）适合顺势持有或用票据增强收益，回撤深、波动大的龙头适合用结构化工具折价接。以下按客群给出对应的做货清单。",
   products: [
     {group:"理财客群", hint:"稳健增值 · 闲钱理财", items:[
       {line:"fund", lineName:"基金", name:"华夏精选稳定收益基金", code:"ChinaAMC Select Stable Income · ISIN HK0001363511 · A USD",
@@ -364,7 +366,8 @@ document.getElementById("assetSummary").innerHTML = (EDITORIAL.assetSummary || "
 document.getElementById("assetNote").textContent =
   "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ，欧洲斯托克50用FEZ，新加坡用EWS——账户暂无新加坡指数行情权限）。「最新走势」按近半年日K整体判定：RSI14≥70为超买、≤30为超卖，否则按1月均线vs3月均线+半年涨跌方向判上升/下降/震荡。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
 
-// ③ products：客群分组 × 产品线徽章
+// ③ products：引导总结 + 客群分组 × 产品线徽章
+document.getElementById("productIntro").innerHTML = EDITORIAL.productIntro || "";
 document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
   <div class="pgroup"><div class="pg-head"><b>${g.group}</b><span class="hint">${g.hint || ""}</span></div>
   ${g.note ? `<div class="pg-note">${g.note}</div>` : ""}
