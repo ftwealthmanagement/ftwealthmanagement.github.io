@@ -79,6 +79,7 @@
   .sumbox{margin-top:16px; background:linear-gradient(135deg,#f2f6fa,#eef2f8); border-left:4px solid var(--brand); border-radius:0 10px 10px 0; padding:14px 18px}
   .sumbox .sum-title{font-weight:700; color:var(--brand); font-size:14.5px; margin-bottom:6px}
   .sumbox .sum-body{font-size:13.5px; color:#2c3a47; line-height:1.8}
+  .sum-body .hl{font-weight:700; color:var(--brand); border-bottom:2px solid #c9d6e4; padding-bottom:1px}
 
   /* ③ 产品区：客群分组 × 产品线徽章 */
   .pgroup{border:1px solid var(--line); border-radius:10px; margin-bottom:16px; overflow:hidden}
@@ -206,7 +207,7 @@ const EDITORIAL = {
     {rank: 3, line:"fund", lineName:"基金", group:"理财客群", name:"惠理亚洲股债收益基金",
      blurb:"恒指超卖、亚洲反弹进行时，股端进攻+债端票息缓冲，正是\"反弹未反转\"阶段的攻守兼备之选。"},
   ],
-  productIntro: "结合本周宏观与行情，做货的三条主线：①<b>利率仍在高位、12月FOMC未落地</b>——确定性票息（短久期美债4.2%~4.7%、货币+策略基金）是所有客群的压舱石，也是当下最好讲的确定性故事；②<b>全球风险资产\"反弹未反转\"，黄金、比特币、恒指、新加坡均已进入超卖区</b>——正是左侧分批与折扣结构（FCN挂钩深度回调的英伟达）发挥作用的窗口，\"要么收高票息、要么打折接货\"两头都占理；③<b>AI产业链正经历\"业绩与治理\"的分化重定价</b>——顺趋势、有业绩的标的（苹果、金融板块）适合顺势持有或用票据增强收益，回撤深、波动大的龙头适合用结构化工具折价接。以下按客群给出对应的做货清单。",
+  productIntro: "结合本周宏观与行情，做货的三条主线：①<b>利率仍在高位、12月FOMC未落地</b>——确定性票息是所有客群的压舱石，也是当下最好讲的确定性故事：<span class=\"hl\">短久期美债</span>（4.2%~4.7%）、<span class=\"hl\">华夏精选稳定收益基金</span>；②<b>全球风险资产\"反弹未反转\"，黄金、比特币、恒指、新加坡均已进入超卖区</b>——正是左侧分批与折扣结构发挥作用的窗口：<span class=\"hl\">FCN·挂钩英伟达</span>\"要么收高票息、要么打折接货\"两头都占理，<span class=\"hl\">惠理亚洲股债收益基金</span>与<span class=\"hl\">贝莱德系统分析环球股票高息基金</span>负责逢低增配核心资产；③<b>AI产业链正经历\"业绩与治理\"的分化重定价</b>——顺趋势、有业绩的标的适合顺势持有或用票据增强（<span class=\"hl\">FCN·挂钩苹果</span>、<span class=\"hl\">金融ETF</span>），回撤深、波动大的龙头适合用结构化工具折价接；低相关的<span class=\"hl\">BlackRock Total Alpha</span>与<span class=\"hl\">PIMCO MAARS多策略</span>则为重定价时代提供分散。以下按客群给出对应的做货清单。",
   products: [
     {group:"理财客群", hint:"稳健增值 · 闲钱理财", items:[
       {line:"fund", lineName:"基金", name:"华夏精选稳定收益基金", code:"ChinaAMC Select Stable Income · ISIN HK0001363511 · A USD",
