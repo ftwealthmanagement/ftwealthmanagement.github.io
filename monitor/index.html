@@ -72,6 +72,11 @@ nav a.link:hover{background:var(--wash);color:var(--ink-1)}
 #langBtn:hover{background:var(--wash)}
 
 /* ============ 封面 ============ */
+.hero-link{position:absolute; top:26px; right:30px; display:inline-flex; align-items:center; gap:6px;
+  color:var(--ink-2); font-size:12.5px; text-decoration:none; border:1px solid var(--border);
+  border-radius:20px; padding:6px 14px; background:var(--surface-1); transition:all .2s}
+.hero-link:hover{color:#2a78d6; border-color:#2a78d6}
+@media (max-width:640px){ .hero-link{position:static; margin-top:12px; display:inline-flex} }
 header.hero{
   position:relative;overflow:hidden;border:1px solid var(--border);border-radius:18px;
   padding:30px 34px 26px;margin-top:14px;
@@ -202,6 +207,7 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
 
 <div class="wrap">
 <header class="hero">
+  <a class="hero-link" href="https://ftwealthmanagement.github.io/weekly/">阅读本期财富洞察周报 →</a>
   <div class="eyebrow">Market Monitor · 2026年12月</div>
   <h1>全球资产行情监测</h1>
   <p class="sub">对权益、加密资产、商品、固收与现金四大类资产的 17 个基准标的做四维体检：历史收益率（20/60/250 日及历史分位数）、波动率（分位数）、成交活跃度（增速及分位数）、资金需求（AUM 流入）。任一维度分位数达到 75% 即视为触发框架阈值，在矩阵中以高亮标示。</p>
@@ -280,6 +286,7 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
 </section>
 
 <footer>
+  <p>报告体系：<a href="https://ftwealthmanagement.github.io/" style="color:#2a78d6">全球宏观与资产配置分析</a> · <a href="https://ftwealthmanagement.github.io/weekly/" style="color:#2a78d6">财富洞察周报</a> · <a href="https://ftwealthmanagement.github.io/funds/" style="color:#2a78d6">精选基金详解</a></p>
   <p>数据来源：富途 OpenAPI 日K（前复权，2019-01-01 起）· FRED CBBTCUSD（比特币现货）· 监测框架：《行情监测.xlsx》（2026-10）<br>
   本页为数据整理与监测工具，不构成投资建议。生成于 <span id="asofFoot">—</span>。</p>
 </footer>
