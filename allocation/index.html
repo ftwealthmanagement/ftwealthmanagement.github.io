@@ -157,7 +157,7 @@ footer .cp{font-size:12px;opacity:.75}
 <!-- ④ 预设组合对比 -->
 <section>
   <h2><span class="no">④</span>预设组合对比</h2>
-  <div class="sub">模型方案与三类风险偏好的组合在同一区间下的横向回测对比</div>
+  <div class="sub">模型方案（BL / HRP / 前沿切点）与等权、三类风险偏好组合在同一区间下的横向回测对比。「前沿切点」为样本均值-方差口径下夏普最高的组合（rf=2.5%、单资产上限25%）：欧洲/SGOV顶格 + 原油与日经做负相关对冲——注意其权重由历史均值外推，估计误差大，作 benchmark 尺子用而非直接照抄</div>
   <div class="chartbox"><h5>累计净值对比（期初=100，季度再平衡）</h5><div id="cmpC"></div></div>
   <table id="cmpTable"></table>
 </section>
@@ -196,6 +196,7 @@ const HRP = {"标普500":6.8,"纳指100":3.7,"沪深300":19,"恒生指数":11.3,
 const PRESETS = [
   {name:"BL观点", w:BL},
   {name:"HRP风险平价", w:HRP},
+  {name:"前沿切点", w:{"标普500":0,"纳指100":0,"沪深300":0,"恒生指数":0,"日经225":16.9,"欧洲斯托克50":25,"新加坡":3.2,"黄金":8.6,"原油":16.9,"短久期美债":25,"中长久期美债":4.4,"比特币":0}},
   {name:"等权", w:Object.fromEntries(D.assets.map(a=>[a,10]))},
   {name:"进取型", w:{"标普500":30,"纳指100":25,"沪深300":10,"恒生指数":10,"日经225":5,"欧洲斯托克50":5,"新加坡":0,"黄金":10,"原油":0,"短久期美债":0,"中长久期美债":0,"比特币":5}},
   {name:"平衡型", w:{"标普500":20,"纳指100":10,"沪深300":8,"恒生指数":10,"日经225":5,"欧洲斯托克50":8,"新加坡":5,"黄金":25,"原油":0,"短久期美债":5,"中长久期美债":0,"比特币":4}},
@@ -415,7 +416,7 @@ function updateSim(){
   scatter(document.getElementById("scatterC"), {nm:"当前组合", x:pr.vol, y:pr.ann, c:"#e8a33d", big:true});
 }
 function renderCompare(){
-  const series = PRESETS.map((p,i)=>({nm:p.name, v:backtest(p.w,"q").nav.map(v=>v*100), c:["#0f3057","#e8a33d","#9bbb59","#c0504d","#4f81bd","#8064a2"][i], w:i===0?2.4:1.7}));
+  const series = PRESETS.map((p,i)=>({nm:p.name, v:backtest(p.w,"q").nav.map(v=>v*100), c:["#0f3057","#e8a33d","#9bbb59","#c0504d","#4f81bd","#8064a2","#66a5a0"][i], w:i===0?2.4:1.7}));
   lineChart(document.getElementById("cmpC"), series, {zeroBase:true, h:270});
   const spy = D.returns.reduce((acc,row)=>{acc.push((acc.length?acc[acc.length-1]:100)*(1+row[0]));return acc;},[]);
   const rows = PRESETS.map(p=>{
