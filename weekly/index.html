@@ -86,6 +86,15 @@
   .sumbox .sum-title{font-weight:700; color:var(--brand); font-size:14.5px; margin-bottom:6px}
   .sumbox .sum-body{font-size:13.5px; color:#2c3a47; line-height:1.8}
   .sum-body .hl{font-weight:700; color:var(--brand); border-bottom:2px solid #c9d6e4; padding-bottom:1px}
+  .quantbox{margin-top:10px; border:1px dashed var(--line); border-radius:10px; padding:12px 16px; background:#fbfcfd}
+  .quantbox .q-title{font-weight:700; color:var(--sub); font-size:13px; margin-bottom:8px}
+  table.quant{width:100%; border-collapse:collapse; font-size:12.5px}
+  table.quant th{font-size:11.5px; color:var(--sub); text-align:right; padding:4px 8px; border-bottom:1px solid var(--line)}
+  table.quant th:first-child{text-align:left}
+  table.quant td{padding:4px 8px; border-bottom:1px dashed var(--line); text-align:right; white-space:nowrap}
+  table.quant td:first-child{text-align:left; font-weight:600}
+  table.quant td.b0{color:#b6bec6}
+  .quantbox .q-note{font-size:11.5px; color:var(--sub); margin-top:8px; line-height:1.7}
 
   /* ③ 产品区：客群分组 × 产品线徽章 */
   .pgroup{border:1px solid var(--line); border-radius:10px; margin-bottom:16px; overflow:hidden}
@@ -160,6 +169,7 @@
   <div class="chips" id="extraChips"></div>
   <div class="note" id="assetNote" style="margin-top:10px"></div>
   <div class="sumbox"><div class="sum-title">环球资产综述</div><div class="sum-body" id="assetSummary"></div></div>
+  <div class="quantbox"><div class="q-title">量化配置注脚（模型参考）</div><div id="quantTable"></div><div class="q-note" id="quantNote"></div></div>
 </section>
 
 <section>
@@ -277,6 +287,16 @@ const EDITORIAL = {
     {date:"12/16 周三", what:"美国11月零售销售", note:"消费韧性是美联储鹰派立场的关键支撑，数据走弱将是转机", stars:2},
   ],
   assetSummary: "全球风险资产本周普涨但成色分化：美股、港股的反弹（周+2%~3%）尚未扭转半年下降通道，属于\"反弹未反转\"；真正走出独立行情的是A股与原油的短线修复。贵金属与比特币进入超卖区（黄金月跌7%、BTC月跌23%），为大类资产配置提供了左侧分批的窗口。利率端是总闸门：美债10Y维持在4.93%高位、2年期因加息预期一周上行11bp——在12月FOMC落地前，现金与短久期资产的机会成本最低，权益仓位宜逢超卖分批而非追涨。整体基调：通胀降温改善中期前景，但利率拐点未确认，防守反击优于全面进攻。",
+  quant: {
+    asof: "2026-12-09",
+    rows: [
+      ["恒生指数", "11.3", "25.0"], ["黄金", "8.4", "25.0"], ["欧洲斯托克50", "10.5", "25.0"],
+      ["纳指100", "3.7", "14.7"], ["日经225", "11.2", "10.3"],
+      ["沪深300", "18.9", "0"], ["新加坡", "16.5", "0"], ["标普500", "6.7", "0"],
+      ["原油", "6.8", "0"], ["比特币", "6.0", "0"],
+    ],
+    note: "模型：PyPortfolioOpt，样本为上表10资产近2年日K（富途OpenAPI+FRED，截至2026-12-09）。HRP=层次风险平价（纯风险分散、不含观点）；BL=Black-Litterman（观点=本期周报叙事：黄金+12%/恒指+8%/原油-10%/BTC-15%，单资产上限25%，无风险利率4.3%）。近2年回测：BL组合年化11.7%（夏普0.62，样本内参考）、等权基准9.6%（夏普0.51）、HRP滚动4.0%（无前视）。观点扰动敏感性：恒指/黄金/欧洲在六种情景下始终为核心持仓。模型输出仅作配置观点的量化校验，非投资建议。",
+  },
   macroSummary: "本周宏观的主线是一组罕见的数据-政策背离：供给冲击消退让通胀以超预期速度降温（大宗单月暴跌、11月CPI或环比转负），但美联储仍咬紧鹰派立场、12月加息悬念留到最后一刻——这种背离本身就是市场最大的波动源，12月9日FOMC将是定调时刻。第二个主题是AI产业链的重定价：英伟达用史上最强财报证明需求、却因治理动荡折价，叠加资本开支泡沫争议与Anthropic上市，市场开始区分\"有业绩的AI\"与\"只有故事的AI\"。对销售端的三句话：①短期利率高位是确定性最高的收益来源（讲短久期与货基）；②超卖资产+折扣结构（FCN）是左侧布局的趁手工具；③FOMC落地前，向客户传递\"等靴子\"比追涨更专业。",
   disclaimer: "本报告仅供内部销售团队参考，不构成任何投资建议或要约。所载数据与观点基于公开信息，截至页面标注日期；基金的过往业绩并不预示其未来表现。最终销售行为请遵循适当性要求与合规流程。"
 };
@@ -372,6 +392,14 @@ document.getElementById("macroSummary").innerHTML = (EDITORIAL.macroSummary || "
   .replace(/(「[^」]+」|"[^"]+"|数据-政策背离|定调时刻|重定价|等靴子)/g, "<b>$1</b>");
 document.getElementById("assetSummary").innerHTML = (EDITORIAL.assetSummary || "")
   .replace(/(「[^」]+」|"[^"]+"|超卖|反弹未反转|左侧分批|防守反击)/g, "<b>$1</b>");
+// ② 量化配置注脚
+const Q = EDITORIAL.quant;
+if (Q) {
+  document.getElementById("quantTable").innerHTML = `<table class="quant">
+    <thead><tr><th>资产</th><th>HRP%</th><th>BL%</th></tr></thead>
+    <tbody>${Q.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2] === "0" ? "b0" : ""}">${r[2]}</td></tr>`).join("")}</tbody></table>`;
+  document.getElementById("quantNote").textContent = Q.note;
+}
 document.getElementById("assetNote").textContent =
   "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ，欧洲斯托克50用FEZ，新加坡用EWS——账户暂无新加坡指数行情权限）。「最新走势」按近半年日K整体判定：RSI14≥70为超买、≤30为超卖，否则按1月均线vs3月均线+半年涨跌方向判上升/下降/震荡。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
 
