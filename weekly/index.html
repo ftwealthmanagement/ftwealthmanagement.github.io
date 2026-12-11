@@ -337,8 +337,8 @@ const gDown = groupHTML(GROUPS[1]);
 const gFlat = groupHTML(GROUPS[2]);
 document.getElementById("events").innerHTML = `
   <div class="ev-grid">
-    <div class="ev-col left">${gUp}</div>
-    <div class="ev-col">${gDown}${gFlat}</div>
+    <div class="ev-col left">${gUp}${gFlat}</div>
+    <div class="ev-col">${gDown}</div>
   </div>`;
 
 // ② assets
