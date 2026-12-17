@@ -17,7 +17,7 @@ def main():
     out = {}
     for code, key in TICKERS:
         ret, data, _ = ctx.request_history_kline(
-            code, start="2025-09-01", end="2026-11-04",
+            code, start="2025-09-01", end="2026-12-14",
             ktype=KLType.K_WEEK, autype=AuType.QFQ, max_count=1000)
         if ret != RET_OK:
             out[key] = {"error": str(data)}
