@@ -186,6 +186,13 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
   section{padding:14px 0 2px}
   nav, #tip{display:none}
   .tblwrap{overflow:visible;border:none}
+  table.obs{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+  table.obs th{font-size:12px;color:var(--ink-2);font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid var(--grid)}
+  table.obs td{padding:12px 10px;border-bottom:1px solid var(--grid);vertical-align:top;line-height:1.8}
+  table.obs tr:last-child td{border-bottom:none}
+  table.obs td.sig{font-weight:700;white-space:nowrap;color:var(--ink-1)}
+  table.obs td.read{color:var(--ink-2)}
+  table.obs tr.o-hot td.read b{color:var(--c-neg)}
   table.mon{min-width:0;font-size:9.5px}
   table.mon thead th{position:static}
   header.hero{border-radius:0}
@@ -197,6 +204,7 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
 <nav>
   <div class="wrap">
     <span class="brand">资产行情监测</span>
+    <a class="link" href="#sec-obs">最新观察</a>
     <a class="link" href="#sec-matrix">监测矩阵</a>
     <a class="link" href="#sec-method">口径与方法</a>
     <button id="themeBtn" type="button">🌓 明暗切换</button>
@@ -215,6 +223,39 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
 </header>
 
 <div class="kpis" id="kpis"></div>
+
+<!-- ===================== 00、最新观察概述 ===================== -->
+<section id="sec-obs">
+  <h2 class="sec"><span class="no">★</span>最新观察概述</h2>
+  <p class="sec-desc">本期数据快照的要点解读：按四维框架归纳当前触发与极值信号，括号内为历史分位数。详表见下方监测矩阵。</p>
+  <div class="tblwrap">
+    <table class="obs" id="obsTable">
+      <thead><tr><th style="width:118px">信号</th><th style="width:36%">标的与读数</th><th>解读</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="sig">🔴 活跃度极值</td>
+          <td class="read">SOXL 成交额20日分位 97.5 ｜ EWS 99.0 ｜ QQQ 95.1 ｜ EWY 90.8</td>
+          <td>美股半导体与亚太非美市场的交易拥挤度处于历史极值区，叠加 SOXL 波动率分位 98.9，情绪顶部特征明显——顺势可为，追高需谨慎。</td>
+        </tr>
+        <tr>
+          <td class="sig">🔴 资金需求触发</td>
+          <td class="read">盈富基金 20日AUM流入 +8.4%（分位 96.1）｜ SOXL +12.5%（90.0）｜ TQQQ +7.6%（91.7）｜ 南方恒生科技 +10.0%（79.1）</td>
+          <td>港股宽基与杠杆ETF罕见出现持续净流入，与恒生科技ETF份额创新高互相印证——中国资产的左侧资金信号。</td>
+        </tr>
+        <tr>
+          <td class="sig">🟢 超跌与流出极值</td>
+          <td class="read">BTC 20日收益 -24.6%（分位 2.6）｜ IBIT 流入 -8.8%（0.3）｜ ETHA -10.2%（6.0）｜ SLV/GLD 250日收益分位 0.2</td>
+          <td>加密与贵金属处于深度回撤叠加资金流出的历史极值区——左侧关注但无企稳信号，仓位管理优先于抄底。</td>
+        </tr>
+        <tr>
+          <td class="sig">🟡 口径提示</td>
+          <td class="read">南方恒生科技 20日成交额增速 +47.3%（分位 97.3）</td>
+          <td>高换手ETF的增速读数受「成交量 ÷ 换手率」反推口径影响，单期噪音偏大；与官方份额口径（4 个月连增）方向一致，可互相印证。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <!-- ===================== 一、监测矩阵 ===================== -->
 <section id="sec-matrix">
@@ -387,7 +428,25 @@ window.MM_I18N = {
   "黄金ETF GLD":"SPDR Gold (GLD)",
   "白银ETF SLV":"iShares Silver (SLV)",
   "20年+美债ETF TLT":"20+ Yr Treasury (TLT)",
-  "短债/货基ETF SGOV":"0–3 Mo Treasury (SGOV)"
+  "短债/货基ETF SGOV":"0–3 Mo Treasury (SGOV)",
+  "最新观察":"Latest Observations",
+  "最新观察概述":"Latest Observations",
+  "本期数据快照的要点解读：按四维框架归纳当前触发与极值信号，括号内为历史分位数。详表见下方监测矩阵。":"Key readings from this data snapshot: current triggers and extremes by the four-dimension framework (parentheses = historical percentile). Full matrix below.",
+  "信号":"Signal",
+  "标的与读数":"Ticker & Reading",
+  "解读":"Interpretation",
+  "🔴 活跃度极值":"🔴 Extreme activity",
+  "SOXL 成交额20日分位 97.5 ｜ EWS 99.0 ｜ QQQ 95.1 ｜ EWY 90.8":"SOXL 20D turnover pctl 97.5 · EWS 99.0 · QQQ 95.1 · EWY 90.8",
+  "美股半导体与亚太非美市场的交易拥挤度处于历史极值区，叠加 SOXL 波动率分位 98.9，情绪顶部特征明显——顺势可为，追高需谨慎。":"Crowding in US semis and Asia ex-Japan is at historical extremes; with SOXL vol pctl at 98.9 this is a classic euphoric-top profile — ride the trend, but be careful chasing.",
+  "🔴 资金需求触发":"🔴 Funding-demand triggers",
+  "盈富基金 20日AUM流入 +8.4%（分位 96.1）｜ SOXL +12.5%（90.0）｜ TQQQ +7.6%（91.7）｜ 南方恒生科技 +10.0%（79.1）":"Tracker Fund 20D AUM inflow +8.4% (pctl 96.1) · SOXL +12.5% (90.0) · TQQQ +7.6% (91.7) · CSOP HSTECH +10.0% (79.1)",
+  "港股宽基与杠杆ETF罕见出现持续净流入，与恒生科技ETF份额创新高互相印证——中国资产的左侧资金信号。":"Sustained inflows into the HK broad benchmark and leveraged ETFs are rare, and they corroborate the record Hang Seng Tech ETF unit count — a left-side money signal on Chinese assets.",
+  "🟢 超跌与流出极值":"🟢 Extreme drawdown & outflow",
+  "BTC 20日收益 -24.6%（分位 2.6）｜ IBIT 流入 -8.8%（0.3）｜ ETHA -10.2%（6.0）｜ SLV/GLD 250日收益分位 0.2":"BTC 20D return -24.6% (pctl 2.6) · IBIT inflow -8.8% (0.3) · ETHA -10.2% (6.0) · SLV/GLD 250D return pctl 0.2",
+  "加密与贵金属处于深度回撤叠加资金流出的历史极值区——左侧关注但无企稳信号，仓位管理优先于抄底。":"Crypto and precious metals sit at historical extremes of drawdown plus outflow — a left-side watch, but with no stabilization signal yet; position sizing beats bottom-fishing.",
+  "🟡 口径提示":"🟡 Methodology note",
+  "南方恒生科技 20日成交额增速 +47.3%（分位 97.3）":"CSOP HSTECH 20D turnover growth +47.3% (pctl 97.3)",
+  "高换手ETF的增速读数受「成交量 ÷ 换手率」反推口径影响，单期噪音偏大；与官方份额口径（4 个月连增）方向一致，可互相印证。":"Turnover-growth readings on high-turnover ETFs are reconstructed from volume ÷ turnover rate and carry single-period noise; the direction agrees with the official unit-count series (4 straight months of growth).",
 };
 const LANG_TEXT = window.MM_I18N || {};
 let LANG = 'zh';
