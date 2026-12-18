@@ -19,9 +19,11 @@
   .hero h1{font-size:26px; font-weight:700; letter-spacing:1px}
   .hero .meta{margin-top:10px; font-size:13px; opacity:.85}
   .hero .slogan{margin-top:14px; font-size:12px; opacity:.55; letter-spacing:3px}
-  .hero-link{position:absolute; top:30px; right:32px; display:inline-flex; align-items:center; gap:6px; color:#fff; font-size:12.5px; text-decoration:none; border:1px solid rgba(255,255,255,.4); border-radius:20px; padding:6px 14px; opacity:.9; transition:all .2s}
-  .hero-link:hover{opacity:1; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.8)}
-  @media (max-width:600px){ .hero-link{position:static; margin-top:14px; display:inline-flex} }
+  .hero-actions{position:absolute; top:30px; right:32px; display:flex; align-items:center; gap:10px}
+  .hero-link{display:inline-flex; align-items:center; gap:6px; color:#fff; font-size:12.5px; text-decoration:none; border:1px solid rgba(255,255,255,.4); border-radius:20px; padding:6px 14px; opacity:.9; transition:all .2s}
+  .hero-lang{display:inline-flex; align-items:center; color:#fff; font-size:12.5px; font-family:inherit; background:transparent; border:1px solid rgba(255,255,255,.4); border-radius:20px; padding:6px 14px; opacity:.9; cursor:pointer; transition:all .2s}
+  .hero-link:hover,.hero-lang:hover{opacity:1; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.8)}
+  @media (max-width:600px){ .hero-actions{position:static; margin-top:14px} }
   .hero{position:relative}
   .hero-contact{position:absolute; right:32px; bottom:26px; font-size:11.5px; color:rgba(255,255,255,.75)}
   @media (max-width:600px){ .hero-contact{position:static; margin-top:12px} }
@@ -139,47 +141,50 @@
 <div class="wrap">
 
 <header class="hero">
-  <a class="hero-link" href="https://ftwealthmanagement.github.io/">进入月度报告体系 →</a>
-  <div class="brand">富途财富管理 FUTU WEALTH MANAGEMENT</div>
-  <h1>财富洞察周报</h1>
+  <div class="hero-actions">
+    <a class="hero-link" href="https://ftwealthmanagement.github.io/" data-i18n="heroLink">进入月度报告体系 →</a>
+    <button class="hero-lang" id="langBtn" type="button">EN</button>
+  </div>
+  <div class="brand" data-i18n="brand">富途财富管理 FUTU WEALTH MANAGEMENT</div>
+  <h1 data-i18n="heroTitle">财富洞察周报</h1>
   <div class="meta" id="issueMeta"></div>
-  <div class="slogan">观大势者，行稳致远</div>
-  <div class="hero-contact">如有疑问，联系飞书 @donaldzhang</div>
+  <div class="slogan" data-i18n="slogan">观大势者，行稳致远</div>
+  <div class="hero-contact" data-i18n="heroContact">如有疑问，联系飞书 @donaldzhang</div>
 </header>
 
 <section>
-  <h2 class="sec"><span class="no">★</span>本周首推</h2>
-  <div class="note" style="margin:-8px 0 14px">最符合当前市况的 3 只产品 · 从下方做货清单中精选</div>
+  <h2 class="sec"><span class="no">★</span><span data-i18n="secTop">本周首推</span></h2>
+  <div class="note" style="margin:-8px 0 14px" data-i18n="noteTop">最符合当前市况的 3 只产品 · 从下方做货清单中精选</div>
   <div class="tops" id="topPicks"></div>
 </section>
 
 <section>
-  <h2 class="sec"><span class="no">1</span>过去一周宏观大事</h2>
-  <div class="note" style="margin:-8px 0 10px">★ 为事件重要程度（5星=最值得关注、对资产影响最大）</div>
+  <h2 class="sec"><span class="no">1</span><span data-i18n="sec1">过去一周宏观大事</span></h2>
+  <div class="note" style="margin:-8px 0 10px" data-i18n="note1">★ 为事件重要程度（5星=最值得关注、对资产影响最大）</div>
   <div id="events"></div>
-  <div class="sumbox"><div class="sum-title">宏观事件综述</div><div class="sum-body" id="macroSummary"></div></div>
+  <div class="sumbox"><div class="sum-title" data-i18n="sumTitleMacro">宏观事件综述</div><div class="sum-body" id="macroSummary"></div></div>
 </section>
 
 <section>
-  <h2 class="sec"><span class="no">2</span>主要大类资产最新走势</h2>
+  <h2 class="sec"><span class="no">2</span><span data-i18n="sec2">主要大类资产最新走势</span></h2>
   <table class="assets">
-    <thead><tr><th>资产</th><th>类别</th><th>最新价</th><th>近1周</th><th>近1月</th><th>年初至今</th><th>近13周</th><th>最新走势</th></tr></thead>
+    <thead><tr><th data-i18n="thAsset">资产</th><th data-i18n="thCat">类别</th><th data-i18n="thLast">最新价</th><th data-i18n="thW1">近1周</th><th data-i18n="thM1">近1月</th><th data-i18n="thYtd">年初至今</th><th data-i18n="thW13">近13周</th><th data-i18n="thTrend">最新走势</th></tr></thead>
     <tbody id="assetRows"></tbody>
   </table>
   <div class="chips" id="extraChips"></div>
   <div class="note" id="assetNote" style="margin-top:10px"></div>
-  <div class="sumbox"><div class="sum-title">环球资产综述</div><div class="sum-body" id="assetSummary"></div></div>
-  <div class="quantbox"><div class="q-title">量化配置注脚（模型参考）</div><div id="quantTable"></div><div class="q-note" id="quantNote"></div></div>
+  <div class="sumbox"><div class="sum-title" data-i18n="sumTitleAsset">环球资产综述</div><div class="sum-body" id="assetSummary"></div></div>
+  <div class="quantbox"><div class="q-title" data-i18n="qTitle">量化配置注脚（模型参考）</div><div id="quantTable"></div><div class="q-note" id="quantNote"></div></div>
 </section>
 
 <section>
-  <h2 class="sec"><span class="no">3</span>重点做货推荐</h2>
+  <h2 class="sec"><span class="no">3</span><span data-i18n="sec3">重点做货推荐</span></h2>
   <div class="sumbox" style="margin-top:0; margin-bottom:14px"><div class="sum-body" id="productIntro"></div></div>
   <div class="products" id="products"></div>
 </section>
 
 <section>
-  <h2 class="sec"><span class="no">4</span>未来一周值得关注的热点与大事</h2>
+  <h2 class="sec"><span class="no">4</span><span data-i18n="sec4">未来一周值得关注的热点与大事</span></h2>
   <ul class="cal" id="calendar"></ul>
 </section>
 
@@ -295,15 +300,160 @@ const EDITORIAL = {
   disclaimer: "本报告仅供内部销售团队参考，不构成任何投资建议或要约。所载数据与观点基于公开信息，截至页面标注日期；基金的过往业绩并不预示其未来表现。最终销售行为请遵循适当性要求与合规流程。"
 };
 
+/* ===== 英文版编辑内容（每周更新时须与 EDITORIAL 同步维护）===== */
+const EDITORIAL_EN = {
+  issue: "Issue 3 · 2026-12-18",
+  period: "Coverage: 2026-12-11 to 2026-12-17",
+  events: [
+    {tag:"riskon", label:"Bullish for risk assets", stars:5, title:"Global risk assets rebound in a V: Nasdaq +5.5%, Nikkei +5.1% on the week",
+     detail:"Markets rattled by AI-financing fears last week staged a strong recovery: Nasdaq 100 +5.5%, S&P 500 +2.2%, Nikkei +5.1% (Korea's KOSPI and Taiwan rebounded in tandem after their ~5% drop), and the Philadelphia Semiconductor Index jumped 13.3% in a single week. Falling oil eased inflation fears and the G20 summit passed without shocks, drawing money back into risk assets — though the rebound was concentrated in US and Japanese tech, with HK and European stocks clearly lagging."},
+    {tag:"neutral", label:"Global central banks", stars:5, title:"ECB and BOE part ways: ECB hikes as expected, BOE holds by surprise",
+     detail:"On Dec 17 the ECB raised rates 25bp to 2.75% (its third hike this year, with higher inflation forecasts for the next two years, effective Dec 23); the same day the Bank of England unexpectedly held at 4.00% on a 5:4 vote — markets had priced a better-than-80% chance of a hike. Four members voted to raise; Governor Bailey sided with the hold and hinted at moving 'as early as February', and sterling fell to 1.2711. The first crack has appeared in the 'global synchronized tightening' narrative."},
+    {tag:"riskon", label:"Bullish for Chinese assets", stars:4, title:"Money votes with its feet: Hang Seng Tech ETF units top 30 billion, a record",
+     detail:"The Huatai-PineBridge Hang Seng Tech ETF (513130) has drawn net subscriptions for 4+ straight months, with total units breaking 30 billion — an all-time high (RMB 14.8bn AUM) — while southbound money bought the dip in parallel. The Hang Seng Tech Index added 0.94% this week (still -33.7% YTD); Chinese assets keep attracting allocation flows at depressed valuations — a classic 'be greedy when others are fearful' left-side signal."},
+    {tag:"riskoff", label:"Bearish for crypto", stars:4, title:"Bitcoin keeps sliding: YTD loss widens to 48%",
+     detail:"Bitcoin fell 3.7% on the week, 30% over the past month and -48.5% YTD as the post-halving cyclical downtrend extends. It was the only risk asset absent from this global rebound, clearly decoupled from the recovery in risk appetite, printing fresh lows for the year with no sign of stabilization."},
+    {tag:"neutral", label:"Inflation trade cooling", stars:3, title:"Oil back to its lowest since August; Treasuries stabilize",
+     detail:"On expectations of de-escalation around Iran, Brent fell to $84.77/barrel (-6%), its lowest since August; the 10Y Treasury yield eased to 4.90% (-2bp) and the 30Y to 5.30%. The oil retreat undercuts 'energy re-inflation' fears, but Fed officials stayed hawkish in chorus this week ('two more hikes in 2027'), leaving the high-rate regime unchanged."},
+    {tag:"neutral", label:"Geopolitics & industry", stars:3, title:"G20 summit in Miami; AI-chain earnings week",
+     detail:"The G20 Leaders' Summit was held in Miami on Dec 14-15, with geopolitics and AI-industrial policy items landing without shocks; Micron, Oracle and other AI-chain earnings dropped in the same window, the evidence on compute demand keeps building, and the market's framework of pricing AI names by 'governance and certainty' extends."},
+  ],
+  topPicks: [
+    {rank: 1, line:"bond", lineName:"U.S. Treasuries", group:"Trading clients", name:"Short-duration U.S. Treasuries (3-month to 2-year)",
+     blurb:"BOE's surprise hold ended the 'global synchronized tightening' story, yet the 4.28%-4.71% coupon on the front end did not budge — in an era of divergent tightening, certainty has become scarcer still."},
+    {rank: 2, line:"fund", lineName:"Fund", group:"Wealth-management clients", name:"Value Partners Asian Income Fund",
+     blurb:"HSTECH ETF units have grown for four straight months past 30 billion — allocation money is voting with its feet on Chinese assets, and a blended equity-bond fund is the handiest vehicle for retail clients to ride this rotation."},
+    {rank: 3, line:"fcn", lineName:"Structured Note", group:"HNW clients", name:"FCN · linked to NVIDIA (NVDA)",
+     blurb:"+9.7% on the week but still -11% on the month: implied volatility stays elevated = coupons stay fat, with the knock-in buried deep in the drawdown zone — either collect high income or take the AI compute leader at a discount. Both legs of the trade work."},
+  ],
+  productIntro: "Three product threads for this week: ① <b>The first crack in global tightening (BOE's surprise hold + ECB's expected hike)</b> — the 'synchronized tightening' narrative is loosening, yet the 4.28%-4.71% front-end coupon stands firm and certainty has become scarcer: <span class=\"hl\">short-duration U.S. Treasuries</span> and the <span class=\"hl\">ChinaAMC Select Stable Income Fund</span> remain the ballast; ② <b>V-shaped rebound in risk assets + sustained inflows into Chinese assets (Nasdaq +5.5%, SMH +13.3%, HSTECH ETF units past 30 billion)</b> — ride the trend with the <span class=\"hl\">semiconductor ETF (SMH)</span>, use the <span class=\"hl\">CSOP East-West Select ETF (3441.HK)</span> for one-ticket HK+US exposure, the <span class=\"hl\">Value Partners Asian Income Fund</span> for wealth clients to catch the Chinese-asset rotation, and the <span class=\"hl\">BlackRock Systematic Global Equity High Income Fund</span> to accumulate core assets at the lows; ③ <b>Volatility stays high (Bitcoin -48% YTD, gold 14% off its highs)</b> — the <span class=\"hl\">FCN linked to NVIDIA</span> (high vol = fat coupons + knock-in as discounted entry), and periods of amplified equity-bond volatility are exactly where the low-correlation plays of <span class=\"hl\">BlackRock Total Alpha</span> and the <span class=\"hl\">PIMCO MAARS multi-strategy</span> earn their keep. The picks below are grouped by client segment.",
+  products: [
+    {group:"Wealth-Management Clients", hint:"Steady growth · idle-cash investing", items:[
+      {line:"fund", lineName:"Fund", name:"ChinaAMC Select Stable Income Fund", code:"ChinaAMC Select Stable Income · ISIN HK0001363511 · A USD",
+       rows:[["Mandate","Money + strategy · stable growth"],["Inception","2026-09 (new launch)"],["AUM","≈ HK$146mn (Oct 30)"]],
+       why:"Runs a 'money-plus' mandate targeting stable returns — well suited to idle-cash management and cash enhancement; cash-like yields rise with the hiking cycle, backed by the ChinaAMC (HK) platform.",
+       fit:"Suitable for: capital-stability-focused clients who want modestly more than money-fund returns"},
+      {line:"fund", lineName:"Fund", name:"Value Partners Asian Income Fund", code:"Value Partners Asian Income · ISIN HK0000352374",
+       rows:[["YTD","+23.5%"],["1-Year","+35.5%"],["Morningstar","★★★★★ (Aug 31)"],["AUM","$1.1bn · OCF 1.68%"]],
+       why:"Asia-Pacific blended equity-bond, offense and defense in one: with HSTECH ETF units breaking 30 billion and allocation money consistently bottom-fishing Chinese assets, the equity leg rides Asia's recovery while the bond leg's coupon cushions volatility; the manager is known for valuation discipline. Data as of Oct 15 (HSBC distribution factsheet).",
+       fit:"Suitable for: clients wanting one-ticket equity-bond allocation who can tolerate moderate volatility"},
+      {line:"fund", lineName:"Fund", name:"BlackRock Systematic Global Equity High Income Fund", code:"BlackRock Systematic Global Equity High Income · ISIN LU0265550359",
+       rows:[["YTD","+13.0%"],["1-Year","+14.7%"],["Morningstar","★★★ (Sep 30)"],["AUM","$16.7bn · OCF 1.81%"]],
+       why:"A systematic multi-factor model screens global developed markets for quality + high-dividend stocks: US equities fell nearly 5% last week, then V-shaped back — volatile markets are exactly where systematic scale-in feels at home, and the high-income factor provides a cash-flow cushion in a high-rate environment, making this a core equity asset to accumulate at the lows. Data as of Oct 15 (BlackRock website).",
+       fit:"Suitable for: clients committed to long-term global equity allocation who want dividends to cushion volatility"},
+    ]},
+    {group:"Trading Clients", hint:"Ride the trend · Treasuries & ETFs", items:[
+      {line:"bond", lineName:"U.S. Treasuries", name:"Short-duration U.S. Treasuries (3-month to 2-year)", code:"U.S. Treasuries · T-Bills / Notes",
+       rows:[["3-Month","4.28%"],["2-Year","4.71%"],["10-Year","4.90%"],["30-Year","5.30%"]],
+       why:"BOE's surprise hold ended the 'synchronized tightening' story, yet the 4.28%-4.71% front-end coupon stands firm — certainty is scarcer in a world of divergent tightening; 10Y at 4.90% is tempting, but Fed officials stayed hawkish this week ('two more hikes in 2027') and duration risk is not yet priced — stay short until the dot plot turns or recession signals emerge, then extend.",
+       fit:"Suitable for: trading / idle-cash clients seeking certainty of coupon with on-demand liquidity"},
+      {line:"etf", lineName:"HK ETF", name:"CSOP East-West Select ETF (3441.HK)", code:"CSOP · 60% Hang Seng + 40% S&P composite benchmark",
+       rows:[["1W","-1.40%"],["1M","-3.75%"],["YTD","+26.52%"],["AUM","HK$5.03bn"]],
+       why:"A one-ticket HK+US allocation at 60% HSI + 40% S&P: a week of lagging HK stocks and rebounding US equities pays on both legs; +26.5% YTD and +70% since inception vs +10% for the benchmark — an all-weather 'set-and-forget' HK-US basket, with HK$5bn AUM so liquidity is never a worry.",
+       fit:"Suitable for: trading / wealth clients wanting a basket of HK+US equities without the fuss"},
+      {line:"etf", lineName:"ETF", name:"Semiconductor ETF (SMH)", code:"VanEck Semiconductor",
+       rows:[["1W","+13.25%"],["1M","+1.78%"],["YTD","+35.27%"]],
+       why:"A single weekly candle clawed back most of last month's 18% panic drawdown (+13.3%), and Micron/Oracle earnings keep testifying to compute demand; +35% YTD is still the market's strongest momentum — the rebound confirms the uptrend is intact: scale in on pullbacks and trade the swings with both hands.",
+       fit:"Suitable for: aggressive trading clients who can take the heat and believe in the AI compute theme"},
+      {line:"etf", lineName:"ETF", name:"Financials ETF (XLF)", code:"Financial Select Sector SPDR",
+       rows:[["1W","-0.77%"],["1M","-4.94%"],["YTD","+1.04%"]],
+       why:"Financials lagged the tech rebound (-0.8%), but the logic is intact: global hikes widen net interest margins and capital-markets businesses benefit from 'tighter for longer' — BOE's surprise hold actually argues rates stay higher for longer; cheap valuations with YTD just turning positive make this the defensive rotation leg of a portfolio.",
+       fit:"Suitable for: trading clients rotating sectors to hedge tech exposure"},
+    ]},
+    {group:"HNW Clients", hint:"Absolute return & structural opportunities",
+     items:[
+      {line:"pe", lineName:"Private Fund", name:"BlackRock Systematic Total Alpha Fund", code:"BlackRock Systematic Total Alpha Fund Ltd",
+       rows:[["Strategy","Systematic multi-asset · multi-strategy"],["Universe","Global equities / fixed income / FX / derivatives"],["Positions","Long-short, both directions"],["Objective","Absolute returns with low correlation to equities & bonds"]],
+       why:"A systematic multi-asset, multi-strategy fund: quant models take long-short positions across global equities, fixed income, FX and derivatives, targeting absolute returns uncorrelated with traditional equity-bond markets. This week's V-shaped rebound and the first central-bank divergence — a direction-agnostic, volatile market is the most direct showcase of what low correlation is worth; quant multi-strategy is the diversification a portfolio needs most.",
+       fit:"Suitable for: qualified investors seeking long-term diversification and lower equity-bond concentration"},
+      {line:"pe", lineName:"Private Fund", name:"PIMCO GIS MAARS Multi-Strategy Fund", code:"PIMCO GIS MAARS Multi-Strategy Fund",
+       rows:[["Strategy","Macro-driven · multi-strategy"],["Universe","Equities / fixed income / FX / commodities"],["Positions","Systematic + discretionary blend · long-short"],["Objective","Positive returns with limited market correlation"]],
+       why:"A macro-driven multi-strategy fund combining PIMCO's own systematic and discretionary strategies, taking long-short positions across equities, fixed income, FX and commodities, targeting positive returns with limited correlation to traditional markets. This week's 'ECB hike + BOE surprise hold' divergence and violent cross-asset rotation are precisely the environment macro multi-strategy is built to capture.",
+       fit:"Suitable for: qualified investors who buy the macro lens and seek positive, low-correlation returns"},
+      {line:"fcn", lineName:"Structured Note", name:"FCN · linked to Apple (AAPL)", code:"Fortress Coupon Note · strike terms set per structure",
+       rows:[["Underlying 1M","-6.59%"],["YTD","+21.19%"],["Profile","Quality leader in an uptrend"]],
+       why:"Apple is +21% on the year with a -6.6% month — a bull-market pullback; an uptrend leader like this rarely knocks in, so holding the FCN likely just collects a fat coupon; even on an extreme-drawdown knock-in, you would be buying the world's most cash-flow-stable consumer-tech giant at a discount.",
+       fit:"Suitable for: HNW clients wanting coupon enhancement or willing to accumulate Apple at a discount"},
+      {line:"fcn", lineName:"Structured Note", name:"FCN · linked to NVIDIA (NVDA)", code:"Fortress Coupon Note · strike terms set per structure",
+       rows:[["Underlying 1M","-11.24%"],["YTD","-20.57%"],["Profile","Deep drawdown · high volatility"]],
+       why:"+9.7% on the week but still -11% on the month and -21% YTD — last week's panic is only partly healed while implied volatility stays high = coupons stay fat; the evidence on compute demand keeps building (Micron/Oracle earnings), with the knock-in buried deep in the drawdown zone: 'either collect high income or buy NVIDIA at a discount' — both legs make sense.",
+       fit:"Suitable for: HNW clients who believe in the long-term AI theme and can bear drawdown risk in the underlying"},
+    ]},
+  ],
+  calendar: [
+    {date:"12/18 Fri (today)", what:"Bank of Japan rate decision + Ueda press conference", note:"Markets broadly expect a 25bp hike to 1.50% (highest since 1995) — an unexpected hold could push the yen toward intervention levels, risking a triple sell-off in Japanese stocks, bonds and the yen; watch Ueda's language on the terminal rate after the decision", stars:5},
+    {date:"12/21 Mon", what:"China December LPR fixing", note:"1Y/5Y expected unchanged at 3.0%/3.5% — rate-cut timing expectations are the master switch for A-share and HK risk appetite; policy pace in focus after the Central Economic Work Conference", stars:3},
+    {date:"12/23 Wed", what:"US November PCE + Q3 GDP final", note:"The Fed's preferred inflation gauge plus the growth final print — Fed officials have just turned chorus-hawkish, and a hot print would cement the 'two more hikes in 2027' path", stars:3},
+    {date:"12/24 Thu", what:"Christmas Eve: US markets close 3 hours early, HK half-day session", note:"Thin liquidity naturally amplifies volatility; advise clients to settle positions and subscriptions/redemptions early", stars:2},
+    {date:"12/25 Fri", what:"Christmas: HK / US / European markets closed", note:"The world goes into holiday mode and the trading year is effectively wrapped — only scattered data next week (Tokyo CPI, China industrial profits)", stars:3},
+  ],
+  assetSummary: "Risk assets V-shaped back, but with clear layering: the rebound was concentrated in the US and Japan (Nasdaq +5.5%, Nikkei +5.1%, SMH +13.3%); HSI -0.44% lagged but Hang Seng Tech +0.94% with record ETF units, Europe slipped and Singapore (-2.0%) trailed. In commodities, oil retreated (Brent $84.77, lowest since August) and gold stabilized at 3,743 (+0.3%); Bitcoin was the only risk asset absent from the rebound (-3.7% on the week, -48% YTD). Rates: the 10Y stabilized at 4.90% (-2bp), 30Y 5.30%, front end 3M 4.28% / 2Y 4.71% — BOE's surprise hold ended the synchronized-tightening story, but the Treasury coupon remains the most certain asset in the room. Playbook: ride the US/Japan tech trend but prefer buying dips over chasing after the bounce; the left-side money signal on Chinese assets (record HSTECH units) supports accumulating Asia income products at the lows; cash and short duration stay as ballast.",
+  quant: {
+    asof: "2026-12-18",
+    rows: [
+      ["短久期美债", "0.0", "25.0"], ["沪深300", "19.3", "25.0"], ["日经225", "11.3", "19.8"],
+      ["黄金", "8.3", "11.3"], ["新加坡", "16.5", "4.7"], ["纳指100", "3.6", "8.3"],
+      ["恒生指数", "11.6", "0"], ["欧洲斯托克50", "10.4", "5.9"], ["标普500", "6.5", "0"],
+      ["原油", "6.8", "0"], ["比特币", "5.8", "0"], ["中长久期美债", "0.0", "0"],
+    ],
+    note: "Models: PyPortfolioOpt, sample = 3 years of daily candles across 12 assets (Futu OpenAPI + FRED, as of 2026-12-18; includes SGOV/IEF Treasury legs). HRP = hierarchical risk parity (pure risk diversification; bonds excluded for being too low-vol); BL = Black-Litterman (views = this week's editorial narrative: long gold / Hang Seng / short-duration Treasuries; short crude / Bitcoin / intermediate-plus Treasuries; 25% single-asset cap, 2.5% risk-free rate). BL duration view: tightening is diverging globally but the Fed's dot plot still points to two more hikes in 2027, front-end carry is thick and duration risk is negative — short duration maxed at 25%, intermediate-plus at zero. BL portfolio expected return 7.1% p.a., Sharpe 0.51 (in-sample, for reference). Model output is a quantitative cross-check on allocation views, not investment advice.",
+  },
+  macroSummary: "This week's macro theme was 'repair and divergence': markets spooked last week V-shaped back (Nasdaq +5.5%, SMH +13.3%), and oil's retreat to its lowest since August took the steam out of energy re-inflation fears; but the first crack appeared at the central-bank level — the ECB hiked 25bp to 2.75% as expected, while the BOE unexpectedly held at 4.00% on a 5:4 vote (markets had priced >80% odds of a hike), the first wobble in the 'global synchronized tightening' narrative. The second theme is money voting with its feet: Hang Seng Tech ETF units have grown for 4 straight months past 30 billion, a record — Chinese assets keep drawing allocation flows at depressed valuations, while Bitcoin (-48% YTD) was the only risk asset to miss the rebound. Three lines for the sales desk: ① divergence does not change the certainty of the 4.3%-4.7% front-end Treasury coupon — if anything, certainty is now scarcer: short duration and money funds stay the ballast; ② the rebound is concentrated in US/Japan tech — go with the trend but buy dips rather than chase, and use structured instruments while volatility is unsettled (FCN·NVDA: coupon + discount, dual logic); ③ frame the record HSTECH inflows as a left-side signal for Chinese assets, and use Asia blended equity-bond vehicles for wealth-management clients.",
+  disclaimer: "This report is for internal use by the sales team only and does not constitute investment advice or an offer. Data and views are based on public information as of the dates stated on the page; past performance of funds is not indicative of future results. All sales activity must follow suitability requirements and compliance procedures."
+};
+
+/* ===== i18n：静态字典 / 资产名映射 / 语言状态 ===== */
+const I18N = {
+  docTitle: ["富途财富管理 · 财富洞察周报", "Moomoo Wealth Management · Wealth Insights Weekly"],
+  heroLink: ["进入月度报告体系 →", "Monthly Report Hub →"],
+  brand: ["富途财富管理 FUTU WEALTH MANAGEMENT", "FUTU WEALTH MANAGEMENT"],
+  heroTitle: ["财富洞察周报", "Wealth Insights Weekly"],
+  slogan: ["观大势者，行稳致远", "See far, win far."],
+  heroContact: ["如有疑问，联系飞书 @donaldzhang", "Questions? Reach out on Lark @donaldzhang"],
+  secTop: ["本周首推", "Top Picks of the Week"],
+  noteTop: ["最符合当前市况的 3 只产品 · 从下方做货清单中精选", "The 3 products best suited to current markets · selected from the list below"],
+  sec1: ["过去一周宏观大事", "Macro Events of the Past Week"],
+  note1: ["★ 为事件重要程度（5星=最值得关注、对资产影响最大）", "★ = event importance (5 stars = most noteworthy / biggest market impact)"],
+  sumTitleMacro: ["宏观事件综述", "Macro Summary"],
+  sec2: ["主要大类资产最新走势", "Major Asset Class Performance"],
+  thAsset: ["资产", "Asset"], thCat: ["类别", "Class"], thLast: ["最新价", "Last"],
+  thW1: ["近1周", "1W"], thM1: ["近1月", "1M"], thYtd: ["年初至今", "YTD"], thW13: ["近13周", "13W"], thTrend: ["最新走势", "Trend"],
+  sumTitleAsset: ["环球资产综述", "Global Asset Summary"],
+  qTitle: ["量化配置注脚（模型参考）", "Quant Allocation Footnote (model reference)"],
+  sec3: ["重点做货推荐", "Product Picks"],
+  sec4: ["未来一周值得关注的热点与大事", "Key Events & Watchpoints for Next Week"],
+  asof: ["数据截至 ", "Data as of "],
+  seePicks: ["→ 详见「重点做货推荐」", "→ see Product Picks below"],
+  gUp: ["▲ 利好 · 风险资产", "▲ Bullish · risk assets"],
+  gDown: ["▼ 利空 · 风险资产", "▼ Bearish · risk assets"],
+  gFlat: ["◆ 中性 · 重点关注", "◆ Neutral · watch"],
+  cntUnit: ["条", "items"],
+  chip1w: ["近1周", "1W"],
+  qAsset: ["资产", "Asset"],
+  phProducts: ["本周待指定推荐产品", "Products to be confirmed"],
+};
+const T = k => (I18N[k] || ["", ""])[LANG === "en" ? 1 : 0];
+const ASSET_EN = {
+  "标普500": "S&P 500", "纳指100": "Nasdaq 100", "沪深300": "CSI 300", "恒生指数": "Hang Seng Index",
+  "日经225": "Nikkei 225", "欧洲斯托克50": "Euro Stoxx 50", "新加坡(EWS)": "Singapore (EWS)",
+  "黄金(GLD)": "Gold (GLD)", "原油(USO)": "Crude Oil (USO)", "比特币": "Bitcoin",
+  "美债10Y收益率": "US 10Y Treasury Yield", "美元指数(广义)": "Dollar Index (Broad)",
+  "美国股票": "US Equities", "大中华股票": "Greater China Equities", "日本股票": "Japan Equities",
+  "欧洲股票": "European Equities", "新加坡股票": "Singapore Equities", "商品": "Commodities",
+  "数字资产": "Digital Assets",
+  "短久期美债": "Short-duration USTs", "中长久期美债": "Intermediate+ USTs",
+  "黄金": "Gold", "原油": "Crude Oil", "新加坡": "Singapore",
+};
+const XL = s => (LANG === "en" && ASSET_EN[s]) ? ASSET_EN[s] : s;
+const TREND_EN = {"超买": "Overbought", "超卖": "Oversold", "上升": "Uptrend", "下降": "Downtrend", "震荡": "Range", "—": "—"};
+let LANG = "zh";
+try {
+  const qp = new URLSearchParams(location.search).get("lang");
+  LANG = qp === "en" ? "en" : (localStorage.getItem("weekly-lang") === "en" ? "en" : "zh");
+} catch (e) {}
+
 /* ===== 渲染 ===== */
 const D = WEEKLY_DATA;
-
-// ★ 本周首推
-document.getElementById("topPicks").innerHTML = (EDITORIAL.topPicks || []).map(t => `
-  <div class="topc"><span class="rank">No.${t.rank}</span>
-  <span class="tpl l-${t.line}">${t.lineName}</span><span class="tpl" style="background:var(--sub)">${t.group}</span>
-  <div class="tname">${t.name}</div><div class="tgroup">→ 详见「重点做货推荐」</div>
-  <div class="blurb">${t.blurb}</div></div>`).join("");
 const fmtPct = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 const cls = v => v == null ? "flat" : (v > 0.005 ? "pos" : v < -0.005 ? "neg" : "flat");
 const fmtNum = v => v == null ? "—" : v.toLocaleString("zh-CN", {maximumFractionDigits: 2});
@@ -317,31 +467,6 @@ function spark(arr, w, h) {
   return `<svg class="sparkline" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${w}" cy="${(h - (arr[arr.length-1] - min) / span * h).toFixed(1)}" r="2" fill="${color}"/></svg>`;
 }
 
-document.getElementById("issueMeta").textContent =
-  EDITORIAL.issue + " ｜ " + EDITORIAL.period + " ｜ 数据截至 " + (D.asof || "—");
-
-// ① events：按利好/利空/中性分区块（左列利好，右列利空+中性）
-const GROUPS = [
-  ["riskon", "g-up",   "▲ 利好 · 风险资产"],
-  ["riskoff","g-down", "▼ 利空 · 风险资产"],
-  ["neutral","g-flat", "◆ 中性 · 重点关注"],
-];
-const groupHTML = ([tag, cls, label]) => {
-  const items = EDITORIAL.events.filter(e => e.tag === tag);
-  if (!items.length) return "";
-  return `<div class="ev-group ${cls}"><div class="g-head">${label}<span class="cnt">${items.length} 条</span></div>
-  ${items.map(e => `<div class="ev-item"><div class="ev-title"><b>${e.title}</b><span class="ev-stars">${"★".repeat(e.stars || 3)}${"☆".repeat(5 - (e.stars || 3))}</span></div><div class="det">${e.detail}</div></div>`).join("")}</div>`;
-};
-const gUp = groupHTML(GROUPS[0]);
-const gDown = groupHTML(GROUPS[1]);
-const gFlat = groupHTML(GROUPS[2]);
-document.getElementById("events").innerHTML = `
-  <div class="ev-grid">
-    <div class="ev-col left">${gUp}${gDown}</div>
-    <div class="ev-col">${gFlat}</div>
-  </div>`;
-
-// ② assets
 // 走势分类（近半年日K口径）：RSI14 超买/超卖优先；否则 1月均线 vs 3月均线 + 半年涨跌 判 上升/下降/震荡
 function trendOf(a) {
   const arr = (a.hist6m || a.spark || []).filter(v => v != null);
@@ -362,44 +487,97 @@ function trendOf(a) {
   if (m20 < m60 * 0.996 && r6 < -0.02) return {t: "下降", c: "t-dn"};
   return {t: "震荡", c: "t-fl"};
 }
-document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => {
-  const tr = trendOf(a);
-  return `
-  <tr><td class="name">${a.name}</td><td class="cat">${a.cat}</td>
+
+function applyStatic() {
+  document.title = T("docTitle");
+  document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = I18N[el.getAttribute("data-i18n")];
+    if (v) el.textContent = v[LANG === "en" ? 1 : 0];
+  });
+  const b = document.getElementById("langBtn");
+  if (b) b.textContent = LANG === "en" ? "中文" : "EN";
+}
+
+function renderAll() {
+  const E = LANG === "en" ? EDITORIAL_EN : EDITORIAL;
+  const SEP = LANG === "en" ? " | " : " ｜ ";
+  applyStatic();
+
+  // ★ 本周首推
+  document.getElementById("topPicks").innerHTML = (E.topPicks || []).map(t => `
+  <div class="topc"><span class="rank">No.${t.rank}</span>
+  <span class="tpl l-${t.line}">${t.lineName}</span><span class="tpl" style="background:var(--sub)">${t.group}</span>
+  <div class="tname">${t.name}</div><div class="tgroup">${T("seePicks")}</div>
+  <div class="blurb">${t.blurb}</div></div>`).join("");
+
+  document.getElementById("issueMeta").textContent =
+    E.issue + SEP + E.period + SEP + T("asof") + (D.asof || "—");
+
+  // ① events：按利好/利空/中性分区块（左列利好+利空，右列中性）
+  const GROUPS = [
+    ["riskon", "g-up",   T("gUp")],
+    ["riskoff","g-down", T("gDown")],
+    ["neutral","g-flat", T("gFlat")],
+  ];
+  const groupHTML = ([tag, cls, label]) => {
+    const items = E.events.filter(e => e.tag === tag);
+    if (!items.length) return "";
+    return `<div class="ev-group ${cls}"><div class="g-head">${label}<span class="cnt">${items.length} ${T("cntUnit")}</span></div>
+    ${items.map(e => `<div class="ev-item"><div class="ev-title"><b>${e.title}</b><span class="ev-stars">${"★".repeat(e.stars || 3)}${"☆".repeat(5 - (e.stars || 3))}</span></div><div class="det">${e.detail}</div></div>`).join("")}</div>`;
+  };
+  document.getElementById("events").innerHTML = `
+  <div class="ev-grid">
+    <div class="ev-col left">${groupHTML(GROUPS[0])}${groupHTML(GROUPS[1])}</div>
+    <div class="ev-col">${groupHTML(GROUPS[2])}</div>
+  </div>`;
+
+  // ② assets
+  document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => {
+    const tr = trendOf(a);
+    const trName = LANG === "en" ? (TREND_EN[tr.t] || tr.t) : tr.t;
+    return `
+  <tr><td class="name">${XL(a.name)}</td><td class="cat">${XL(a.cat)}</td>
   <td>${fmtNum(a.last)}</td>
   <td class="${cls(a.w1)}">${fmtPct(a.w1)}</td>
   <td class="${cls(a.m1)}">${fmtPct(a.m1)}</td>
   <td class="${cls(a.ytd)}">${fmtPct(a.ytd)}</td>
   <td>${spark(a.spark, 185, 32)}</td>
-  <td class="trend ${tr.c}">${tr.t}</td></tr>`;
-}).join("");
+  <td class="trend ${tr.c}">${trName}</td></tr>`;
+  }).join("");
 
-const chips = [];
-for (const e of (D.extra || [])) {
-  if (e.key === "us10y")
-    chips.push(`<div class="chip">${e.name}：<b>${e.last.toFixed(2)}%</b><span class="note">近1周 ${e.chg_bp >= 0 ? "+" : ""}${e.chg_bp}bp ｜ ${e.asof} ｜ ${e.src}</span></div>`);
-  else
-    chips.push(`<div class="chip">${e.name}：<b>${fmtNum(e.last)}</b><span class="note">近1周 ${fmtPct(e.w1)} ｜ ${e.asof} ｜ ${e.src}</span></div>`);
-}
-document.getElementById("extraChips").innerHTML = chips.join("");
-document.getElementById("macroSummary").innerHTML = (EDITORIAL.macroSummary || "")
-  .replace(/(「[^」]+」|"[^"]+"|数据-政策背离|定调时刻|重定价|等靴子)/g, "<b>$1</b>");
-document.getElementById("assetSummary").innerHTML = (EDITORIAL.assetSummary || "")
-  .replace(/(「[^」]+」|"[^"]+"|超卖|反弹未反转|左侧分批|防守反击)/g, "<b>$1</b>");
-// ② 量化配置注脚
-const Q = EDITORIAL.quant;
-if (Q) {
-  document.getElementById("quantTable").innerHTML = `<table class="quant">
-    <thead><tr><th>资产</th><th>HRP%</th><th>BL%</th></tr></thead>
-    <tbody>${Q.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2] === "0" ? "b0" : ""}">${r[2]}</td></tr>`).join("")}</tbody></table>`;
-  document.getElementById("quantNote").textContent = Q.note;
-}
-document.getElementById("assetNote").textContent =
-  "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ，欧洲斯托克50用FEZ，新加坡用EWS——账户暂无新加坡指数行情权限）。「最新走势」按近半年日K整体判定：RSI14≥70为超买、≤30为超卖，否则按1月均线vs3月均线+半年涨跌方向判上升/下降/震荡。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
+  const chips = [];
+  for (const e of (D.extra || [])) {
+    if (e.key === "us10y")
+      chips.push(`<div class="chip">${XL(e.name)}：<b>${e.last.toFixed(2)}%</b><span class="note">${T("chip1w")} ${e.chg_bp >= 0 ? "+" : ""}${e.chg_bp}bp ｜ ${e.asof} ｜ ${e.src}</span></div>`);
+    else
+      chips.push(`<div class="chip">${XL(e.name)}：<b>${fmtNum(e.last)}</b><span class="note">${T("chip1w")} ${fmtPct(e.w1)} ｜ ${e.asof} ｜ ${e.src}</span></div>`);
+  }
+  document.getElementById("extraChips").innerHTML = chips.join("");
 
-// ③ products：引导总结 + 客群分组 × 产品线徽章
-document.getElementById("productIntro").innerHTML = EDITORIAL.productIntro || "";
-document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
+  const ms = E.macroSummary || "";
+  document.getElementById("macroSummary").innerHTML =
+    LANG === "en" ? ms : ms.replace(/(「[^」]+」|"[^"]+"|数据-政策背离|定调时刻|重定价|等靴子)/g, "<b>$1</b>");
+  const as2 = E.assetSummary || "";
+  document.getElementById("assetSummary").innerHTML =
+    LANG === "en" ? as2 : as2.replace(/(「[^」]+」|"[^"]+"|超卖|反弹未反转|左侧分批|防守反击)/g, "<b>$1</b>");
+
+  // ② 量化配置注脚
+  const Q = E.quant;
+  if (Q) {
+    document.getElementById("quantTable").innerHTML = `<table class="quant">
+    <thead><tr><th>${T("qAsset")}</th><th>HRP%</th><th>BL%</th></tr></thead>
+    <tbody>${Q.rows.map(r => `<tr><td>${XL(r[0])}</td><td>${r[1]}</td><td class="${r[2] === "0" ? "b0" : ""}">${r[2]}</td></tr>`).join("")}</tbody></table>`;
+    document.getElementById("quantNote").textContent = Q.note;
+  }
+
+  document.getElementById("assetNote").textContent = LANG === "en"
+    ? "Note: Returns are computed on closing prices; red = up, green = down. Equities use index or ETF proxies (US: SPY/QQQ; Euro Stoxx 50: FEZ; Singapore: EWS — the account has no Singapore index quote permission). 'Trend' is judged on roughly six months of daily candles: RSI14 ≥ 70 = overbought, ≤ 30 = oversold; otherwise 1-month vs 3-month moving average plus 6-month direction = uptrend / downtrend / range. Market data: Futu OpenAPI; Treasuries / BTC / dollar: FRED. Data as of " + D.asof + "."
+    : "注：涨跌幅按收盘价计算；红涨绿跌。股票类为指数或ETF代理（美股用SPY/QQQ，欧洲斯托克50用FEZ，新加坡用EWS——账户暂无新加坡指数行情权限）。「最新走势」按近半年日K整体判定：RSI14≥70为超买、≤30为超卖，否则按1月均线vs3月均线+半年涨跌方向判上升/下降/震荡。行情来源：富途OpenAPI；美债/BTC/美元来源：FRED。口径截至 " + D.asof + "。";
+
+  // ③ products：引导总结 + 客群分组 × 产品线徽章
+  document.getElementById("productIntro").innerHTML = E.productIntro || "";
+  document.getElementById("products").innerHTML = (E.products || []).map(g => `
   <div class="pgroup"><div class="pg-head"><b>${g.group}</b><span class="hint">${g.hint || ""}</span></div>
   ${g.note ? `<div class="pg-note">${g.note}</div>` : ""}
   <div class="products">${g.items.map(p => `
@@ -408,16 +586,34 @@ document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
     ${p.rows.map(r => `<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
     <div class="why">${p.why}</div><div class="fit">${p.fit || ""}</div></div>`).join("")}
   </div></div>`).join("")
-  || `<div class="placeholder">本周待指定推荐产品</div>`;
+  || `<div class="placeholder">${T("phProducts")}</div>`;
 
-// ④ calendar
-document.getElementById("calendar").innerHTML = EDITORIAL.calendar.map(c => `
+  // ④ calendar
+  document.getElementById("calendar").innerHTML = (E.calendar || []).map(c => `
   <li><span class="date">${c.date}</span><span class="what"><b>${c.what}</b><span class="note">${c.note}</span></span>
   <span class="stars">${"★".repeat(c.stars)}${"☆".repeat(Math.max(0, 5 - c.stars))}</span></li>`).join("");
 
-document.getElementById("foot").innerHTML =
-  `数据生成时间：${D.generated || "—"} ｜ 行情：富途OpenAPI（截至${D.asof}）、FRED ｜ 资讯：公开财经媒体<br>` +
-  `报告体系：<a href="https://ftwealthmanagement.github.io/" style="color:#2e6da4">全球宏观与资产配置分析</a> · <a href="https://ftwealthmanagement.github.io/funds/" style="color:#2e6da4">精选基金详解</a> · <a href="https://ftwealthmanagement.github.io/monitor/" style="color:#2e6da4">行情监测仪表盘</a> · <a href="https://ftwealthmanagement.github.io/allocation/" style="color:#2e6da4">资产配置实验室</a><br>${EDITORIAL.disclaimer}`;
+  // footer
+  const links = [
+    ["https://ftwealthmanagement.github.io/", LANG === "en" ? "Global Macro & Allocation" : "全球宏观与资产配置分析"],
+    ["https://ftwealthmanagement.github.io/funds/", LANG === "en" ? "Fund Deep-Dives" : "精选基金详解"],
+    ["https://ftwealthmanagement.github.io/monitor/", LANG === "en" ? "Market Monitor" : "行情监测仪表盘"],
+    ["https://ftwealthmanagement.github.io/allocation/", LANG === "en" ? "Allocation Lab" : "资产配置实验室"],
+  ].map(([u, n]) => `<a href="${u}" style="color:#2e6da4">${n}</a>`).join(" · ");
+  document.getElementById("foot").innerHTML =
+    (LANG === "en"
+      ? `Generated: ${D.generated || "—"}${SEP}Market data: Futu OpenAPI (as of ${D.asof}), FRED${SEP}News: public financial media<br>Report hub: `
+      : `数据生成时间：${D.generated || "—"}${SEP}行情：富途OpenAPI（截至${D.asof}）、FRED${SEP}资讯：公开财经媒体<br>报告体系：`)
+    + links + `<br>${E.disclaimer}`;
+}
+
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem("weekly-lang", l); } catch (e) {}
+  renderAll();
+}
+document.getElementById("langBtn").addEventListener("click", () => setLang(LANG === "en" ? "zh" : "en"));
+renderAll();
 </script>
 </body>
 </html>
