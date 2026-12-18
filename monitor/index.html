@@ -165,6 +165,15 @@ td.dash{color:var(--ink-3);text-align:right}
 footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px}
 footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
 
+/* ============ 最新观察概述 ============ */
+table.obs{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+table.obs th{font-size:12px;color:var(--ink-2);font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid var(--grid)}
+table.obs td{padding:12px 10px;border-bottom:1px solid var(--grid);vertical-align:top;line-height:1.8}
+table.obs tr:last-child td{border-bottom:none}
+table.obs td.sig{font-weight:700;white-space:nowrap;color:var(--ink-1)}
+table.obs td.read{color:var(--ink-2)}
+@media print{ table.obs{font-size:9.5px} table.obs td{padding:8px 6px} }
+
 /* ============ 打印 ============ */
 @media print{
   :root, :root[data-theme="dark"]{
@@ -186,13 +195,6 @@ footer p{font-size:12px;color:var(--ink-3);line-height:1.8}
   section{padding:14px 0 2px}
   nav, #tip{display:none}
   .tblwrap{overflow:visible;border:none}
-  table.obs{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
-  table.obs th{font-size:12px;color:var(--ink-2);font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid var(--grid)}
-  table.obs td{padding:12px 10px;border-bottom:1px solid var(--grid);vertical-align:top;line-height:1.8}
-  table.obs tr:last-child td{border-bottom:none}
-  table.obs td.sig{font-weight:700;white-space:nowrap;color:var(--ink-1)}
-  table.obs td.read{color:var(--ink-2)}
-  table.obs tr.o-hot td.read b{color:var(--c-neg)}
   table.mon{min-width:0;font-size:9.5px}
   table.mon thead th{position:static}
   header.hero{border-radius:0}
