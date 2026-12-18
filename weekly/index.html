@@ -413,7 +413,7 @@ document.getElementById("products").innerHTML = EDITORIAL.products.map(g => `
 // ④ calendar
 document.getElementById("calendar").innerHTML = EDITORIAL.calendar.map(c => `
   <li><span class="date">${c.date}</span><span class="what"><b>${c.what}</b><span class="note">${c.note}</span></span>
-  <span class="stars">${"★".repeat(c.stars)}${"☆".repeat(3 - c.stars)}</span></li>`).join("");
+  <span class="stars">${"★".repeat(c.stars)}${"☆".repeat(Math.max(0, 5 - c.stars))}</span></li>`).join("");
 
 document.getElementById("foot").innerHTML =
   `数据生成时间：${D.generated || "—"} ｜ 行情：富途OpenAPI（截至${D.asof}）、FRED ｜ 资讯：公开财经媒体<br>` +
