@@ -33,7 +33,9 @@ body{
 .nav-links a{font-size:12px;color:var(--sub);text-decoration:none;padding:5px 10px;border-radius:7px;white-space:nowrap;font-weight:600}
 .nav-links a:hover{background:var(--line2);color:var(--ink)}
 .nav-links a.on{background:var(--blue-l);color:var(--blue-d)}
-.nav-btn{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--blue-d);background:var(--blue-l);border:1px solid #bfdbfe;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.nav-btn{font-size:13.5px;font-weight:700;color:var(--blue-d);background:var(--blue-l);border:1px solid #bfdbfe;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+#langBtn{margin-left:auto}
+.nav-btn + .nav-btn{margin-left:8px}
 .nav-btn:hover{background:#dbeafe}
 /* ---------- hero ---------- */
 .hero{padding:30px 0 6px}
@@ -45,8 +47,8 @@ body{
 .pill.b{background:var(--blue-l);color:var(--blue-d);border:1px solid #bfdbfe}
 .pill.g{background:#f8fafc;color:var(--slate);border:1px solid var(--line)}
 /* ---------- banner ---------- */
-.callout{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--r);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
-.callout .tag{font-size:12.5px;font-weight:900;color:var(--blue-d);background:#dbeafe;border-radius:6px;padding:3px 9px;white-space:nowrap;margin-top:2px}
+.callout{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--r);padding:16px 20px;display:flex;gap:22px;align-items:flex-start}
+.callout .tag{font-size:12.5px;font-weight:900;color:var(--blue-d);background:#dbeafe;border-radius:6px;padding:4px 10px;white-space:nowrap;margin-top:5px;flex-shrink:0}
 .callout p{font-size:15.5px;color:#334155;line-height:1.7}
 .callout p b{color:var(--ink)}
 .callout .note{margin-top:10px;padding-top:10px;border-top:1px dashed #dbe3ec;font-size:14px;color:var(--sub)}
@@ -186,7 +188,8 @@ rk{}
   .nav-links{display:flex;flex:1;min-width:0;margin-left:0}
   .hero{padding:22px 0 4px}
   .pills{margin-left:0}
-  .callout{flex-direction:column;gap:8px;padding:14px 16px}
+  .callout{flex-direction:column;gap:14px;padding:14px 16px}
+  .callout .tag{margin-top:0}
   .callout p{font-size:13px}
   .sec{margin-top:26px}
   .tt{font-size:15px}
