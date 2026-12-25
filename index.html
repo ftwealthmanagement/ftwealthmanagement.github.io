@@ -297,6 +297,11 @@ footer a{color:var(--ink-2)}
   #banner .herofig{font-size:34px}
   nav .brand{font-size:13.5px}
 }
+.hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero-links a{display:inline-block;padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;
+  color:var(--c-pos,var(--ink-1));background:var(--wash);border:1px solid var(--grid);text-decoration:none}
+.hero-links a:hover{border-color:var(--ink-3)}
+@media print{.hero-links{display:none}}
 </style>
 </head>
 <body>
@@ -311,8 +316,6 @@ footer a{color:var(--ink-2)}
     <a class="link" href="#sec-alt">商品另类</a>
     <a class="link" href="#sec-inst">机构观点</a>
     <!-- <a class="link" href="#sec-review">观点复盘</a> 待≥6期后恢复 -->
-    <a class="link" href="/weekly/" target="_blank" rel="noopener">财富洞察周报 ↗</a>
-    <a class="link" href="/allocation/" target="_blank" rel="noopener">资产配置实验室 ↗</a>
     <button id="themeBtn" type="button">🌓 明暗切换</button>
     <button id="pdfBtn" type="button">⬇ 下载报告</button>
     <button id="langBtn" type="button">EN</button>
@@ -351,6 +354,10 @@ footer a{color:var(--ink-2)}
   <h1>全球宏观与资产配置分析</h1>
   <p class="sub">覆盖美国、中国、日本、欧元区四大经济体的宏观基本面，以及全球股市（六大指数）、债市（美债与信用债）、商品与另类资产（黄金、比特币）的行情点评、估值与配置观点。</p>
   <p class="meta">数据截至 2026-12-14（行情为 12-11 美股 / 12-14 中港股收盘，来源见页脚）· 所有图表均可悬停查看数值，可切换表格视图</p>
+  <div class="hero-links">
+    <a href="/weekly/" target="_blank" rel="noopener">财富洞察周报 ↗</a>
+    <a href="/allocation/" target="_blank" rel="noopener">资产配置实验室 ↗</a>
+  </div>
   <div class="c-note">如有疑问，联系飞书@donaldzhang</div>
 </header>
 
