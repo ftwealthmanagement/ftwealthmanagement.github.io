@@ -506,11 +506,11 @@ function renderAll() {
   document.getElementById("issueMeta").textContent =
     E.issue + SEP + E.period + SEP + T("asof") + (D.asof || "—");
 
-  // ① events：按利好/利空/中性分区块（左列利好+利空，右列中性）
+  // ① events：按利好/中性/利空分区块（左列利好+中性，右列利空）
   const GROUPS = [
     ["riskon", "g-up",   T("gUp")],
-    ["riskoff","g-down", T("gDown")],
     ["neutral","g-flat", T("gFlat")],
+    ["riskoff","g-down", T("gDown")],
   ];
   const groupHTML = ([tag, cls, label]) => {
     const items = E.events.filter(e => e.tag === tag);
