@@ -46,8 +46,8 @@
   /* ① 上周大事：按利好/利空/中性分区块 */
   .ev-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .ev-col{display:flex; flex-direction:column; gap:16px; min-width:0}
-  .ev-col.left{grid-row:span 2}
-  @media (max-width:760px){ .ev-grid{grid-template-columns:1fr} .ev-col.left{grid-row:auto} }
+  .ev-col.left,.ev-col.wide{grid-row:span 2}
+  @media (max-width:760px){ .ev-grid{grid-template-columns:1fr} .ev-col.left,.ev-col.wide{grid-row:auto} }
   .ev-group{border:1px solid var(--line); border-radius:10px; overflow:hidden}
   .ev-group .g-head{padding:8px 16px; font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px}
   .ev-group .g-head .cnt{margin-left:auto; font-size:12px; font-weight:400; opacity:.75}
@@ -506,23 +506,36 @@ function renderAll() {
   document.getElementById("issueMeta").textContent =
     E.issue + SEP + E.period + SEP + T("asof") + (D.asof || "—");
 
-  // ① events：按利好/中性/利空分区块（左列利好+中性，右列利空）
+  // ① events：利好/利空/中性三组自动均衡分栏（左右两侧消息数大体接近）
+  // 规则：3组时选一组单独占一列，最小化|两列条数差|；并列时优先条数最多者单独、其次利空单独（维持现有观感）。
+  // 列位置：含利好的列放左边（阅读顺序利好优先）；两组同列时按 利好>利空>中性 排序。
   const GROUPS = [
     ["riskon", "g-up",   T("gUp")],
-    ["neutral","g-flat", T("gFlat")],
     ["riskoff","g-down", T("gDown")],
-  ];
-  const groupHTML = ([tag, cls, label]) => {
+    ["neutral","g-flat", T("gFlat")],
+  ].map(g => [g[0], g[1], g[2], E.events.filter(e => e.tag === g[0]).length]).filter(g => g[3] > 0);
+  const groupHTML = (g) => {
+    const [tag, cls, label] = g;
     const items = E.events.filter(e => e.tag === tag);
-    if (!items.length) return "";
     return `<div class="ev-group ${cls}"><div class="g-head">${label}<span class="cnt">${items.length} ${T("cntUnit")}</span></div>
     ${items.map(e => `<div class="ev-item"><div class="ev-title"><b>${e.title}</b><span class="ev-stars">${"★".repeat(e.stars || 3)}${"☆".repeat(5 - (e.stars || 3))}</span></div><div class="det">${e.detail}</div></div>`).join("")}</div>`;
   };
+  let colL = [], colR = [];
+  if (GROUPS.length === 3) {
+    let single = GROUPS[0], pair = GROUPS.slice(1), bestDiff = Infinity;
+    for (const s of GROUPS) {
+      const pr = GROUPS.filter(g => g !== s);
+      const d = Math.abs(pr.reduce((t, g) => t + g[3], 0) - s[3]);
+      if (d < bestDiff || (d === bestDiff && (s[3] > single[3] ||
+          (s[3] === single[3] && s[0] === "riskoff")))) { single = s; pair = pr; bestDiff = d; }
+    }
+    if (pair.some(g => g[0] === "riskon")) { colL = pair; colR = [single]; }
+    else { colL = [single]; colR = pair; }
+  } else if (GROUPS.length === 2) { colL = [GROUPS[0]]; colR = [GROUPS[1]]; }
+  else if (GROUPS.length === 1) { colL = GROUPS.slice(); }
+  const col = (gs, other) => `<div class="ev-col${gs.length > other.length ? " wide" : ""}">${gs.map(groupHTML).join("")}</div>`;
   document.getElementById("events").innerHTML = `
-  <div class="ev-grid">
-    <div class="ev-col left">${groupHTML(GROUPS[0])}${groupHTML(GROUPS[1])}</div>
-    <div class="ev-col">${groupHTML(GROUPS[2])}</div>
-  </div>`;
+  <div class="ev-grid">${colL.length ? col(colL, colR) : ""}${colR.length ? col(colR, colL) : ""}</div>`;
 
   // ② assets
   document.getElementById("assetRows").innerHTML = (D.assets || []).map(a => {
