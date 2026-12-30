@@ -26,6 +26,23 @@ async def main():
         expect = ["全部品类", "个股", "期权", "IPO", "公募基金", "ETF", "美债", "私募基金", "票据", "期货", "数字货币"]
         assert chips == expect, f"chip order mismatch: {chips}"
 
+        # 1b) slogan color is blue (not purple)
+        tag_color = await pg.evaluate("getComputedStyle(document.querySelector('.tag-line')).color")
+        print("tag-line color:", tag_color)
+        assert tag_color == "rgb(37, 99, 235)", f"slogan color not blue: {tag_color}"
+
+        # 2b) crypto row: 2029 tag = 标配, ana text updated, no 右侧信号
+        crypto_row = pg.locator("#s2 tr", ).filter(has_text="加密货币")
+        tags = await crypto_row.locator(".tag").all_inner_texts()
+        print("crypto tags (2027/2028/2029):", tags)
+        assert tags == ["低配", "标配", "标配"], f"crypto tags mismatch: {tags}"
+        lv = await crypto_row.get_attribute("data-lv")
+        assert lv == "un nw nw", f"data-lv mismatch: {lv}"
+        ana = await crypto_row.locator(".ana").inner_text()
+        print("crypto ana:", ana)
+        assert "右侧信号" not in ana, "右侧信号 still present"
+        assert "BTC 与 ETH" in ana and "减半周期" in ana and "量子计算" in ana, "ana content missing"
+
         # 3) default filter still works: click 个股 chip -> only 个股 cards visible
         await pg.locator(".chips[data-group='cat'] .chip[data-v='个股']").click()
         await pg.wait_for_timeout(300)
